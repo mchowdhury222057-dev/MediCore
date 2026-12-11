@@ -84,7 +84,7 @@ test('tokens match the spec palette', () => {
     '--color-warning': '#8A5A0B', '--color-warning-light': '#FBEFD6', '--color-accent-amber': '#E8B04B',
     '--color-danger': '#A3322A', '--color-danger-light': '#FBE3E1',
     '--color-info': '#1F5F8B', '--color-info-light': '#E2EEF7',
-    '--color-bed-free-outline': '#A9C7BF',
+    '--color-bed-free-outline': '#6F9A8F',
   };
   for (const [name, value] of Object.entries(expected)) {
     assert.match(root, new RegExp(`${name}:\\s*${value};`, 'i'), `${name} should be ${value}`);
@@ -152,3 +152,32 @@ test('dashboard loads local Chart.js', () => {
   assert.ok(html.includes('src="../assets/vendor/chart.umd.min.js"'));
 });
 
+
+const luminance = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+
+test('free-bed outline is visible against white (3:1 for UI components)', () => {
+  const hex = (STYLE().match(/--color-bed-free-outline:\s*(#[0-9a-f]{6})/i) || [])[1];
+  assert.ok(hex, 'token missing');
+  assert.ok(1.05 / (luminance(hex) + 0.05) >= 3, `${hex} contrast too low`);
+});
+
+test('demo page scripts escape names, bed numbers and reasons in templates', () => {
+  const RISKY = /(\bname|bedNumber|firstName|lastName|reason|wardName)\b/;
+  const offenders = [];
+  for (const f of ['dashboard', 'patients', 'appointments', 'wards', 'beds', 'admissions']) {
+    const src = fs.readFileSync(path.join(CLIENT, 'js', `${f}.js`), 'utf8');
+    for (const raw of src.split('\n')) {
+      if (/\.textContent\s*=/.test(raw)) continue; // textContent never parses HTML
+      const line = raw.replace(/personCell\(`[^`]*`\)/g, ''); // personCell escapes its argument
+      for (const m of line.matchAll(/\$\{([^{}]*)\}/g)) {
+        const expr = m[1].trim();
+        if (RISKY.test(expr) && !/^(escapeHtml|sentenceCase|statusBadge)\(/.test(expr)) offenders.push(`${f}.js: \${${expr}}`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, []);
+});

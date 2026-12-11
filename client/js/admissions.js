@@ -20,7 +20,7 @@ async function load() {
         <tr>
           <td class="cell-primary">${a.admissionCode}</td>
           <td>${escapeHtml(a.patient.firstName)} ${escapeHtml(a.patient.lastName)}</td>
-          <td>${escapeHtml(a.ward.name)}, Bed ${a.bed.bedNumber}</td>
+          <td>${escapeHtml(a.ward.name)}, Bed ${escapeHtml(a.bed.bedNumber)}</td>
           <td>Dr. ${escapeHtml(a.doctor.firstName)} ${escapeHtml(a.doctor.lastName)}</td>
           <td class="cell-muted">${formatDate(a.admissionDate)}</td>
           <td>${statusBadge(a.status)}</td>
@@ -58,12 +58,12 @@ function viewAdmission(a) {
       <div class="info-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div><div class="text-sm text-muted">Patient</div><div>${escapeHtml(a.patient.firstName)} ${escapeHtml(a.patient.lastName)}</div></div>
         <div><div class="text-sm text-muted">Doctor</div><div>Dr. ${escapeHtml(a.doctor.firstName)} ${escapeHtml(a.doctor.lastName)}</div></div>
-        <div><div class="text-sm text-muted">Ward / Bed</div><div>${escapeHtml(a.ward.name)}, Bed ${a.bed.bedNumber}</div></div>
+        <div><div class="text-sm text-muted">Ward / Bed</div><div>${escapeHtml(a.ward.name)}, Bed ${escapeHtml(a.bed.bedNumber)}</div></div>
         <div><div class="text-sm text-muted">Status</div><div>${statusBadge(a.status)}</div></div>
         <div><div class="text-sm text-muted">Admitted</div><div>${formatDate(a.admissionDate)}</div></div>
         <div><div class="text-sm text-muted">Discharged</div><div>${a.dischargeDate ? formatDate(a.dischargeDate) : '-'}</div></div>
       </div>
-      <div class="form-group" style="margin-top:14px;"><label>Reason</label><p>${a.reason || '-'}</p></div>
+      <div class="form-group" style="margin-top:14px;"><label>Reason</label><p>${escapeHtml(a.reason || '-')}</p></div>
     `,
     footerHtml: `<button class="btn btn-secondary" id="close-btn">Close</button>`,
   }).querySelector('#close-btn').addEventListener('click', closeModal);

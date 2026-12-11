@@ -57,6 +57,17 @@ function greetingFor(date) {
   return 'Good evening';
 }
 
+/** "Good morning, Sarah"; drops the name when it is missing or is the shared system account. */
+function greetingLine(date, fullName) {
+  const first = String(fullName || '').trim().split(/\s+/)[0];
+  return first && first !== 'System' ? `${greetingFor(date)}, ${first}` : greetingFor(date);
+}
+
+/** True when a chart series has at least one value above zero. */
+function hasChartData(values) {
+  return Array.isArray(values) && values.some((v) => Number(v) > 0);
+}
+
 function daySummary(stats, beds) {
   const appts = Number((stats && stats.todaysAppointments) || 0);
   const apptText = `${appts} ${appts === 1 ? 'appointment' : 'appointments'} today`;
@@ -65,5 +76,5 @@ function daySummary(stats, beds) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { BED_STATUS_LABEL, sortBeds, summarizeBeds, renderBedMap, renderBedLegend, greetingFor, daySummary };
+  module.exports = { BED_STATUS_LABEL, sortBeds, summarizeBeds, renderBedMap, renderBedLegend, greetingFor, greetingLine, hasChartData, daySummary };
 }

@@ -5,7 +5,7 @@ const icons = require('../js/icons.js');
 global.ICONS = icons.ICONS;
 global.icon = icons.icon;
 global.escapeHtml = require('../js/components.js').escapeHtml;
-const { BED_STATUS_LABEL, summarizeBeds, renderBedMap, greetingFor, daySummary } = require('../js/bedmap.js');
+const { BED_STATUS_LABEL, summarizeBeds, renderBedMap, greetingFor, greetingLine, hasChartData, daySummary } = require('../js/bedmap.js');
 
 const at = (h, m) => new Date(2026, 11, 15, h, m);
 
@@ -79,4 +79,22 @@ test('sortBeds orders beds by number without mutating the input', () => {
 test('renderBedMap lists beds in number order', () => {
   const html = renderBedMap([{ name: 'ICU', beds: [{ bedNumber: '03', status: 'OCCUPIED' }, { bedNumber: '01', status: 'AVAILABLE' }] }]);
   assert.ok(html.indexOf('Bed 01,') < html.indexOf('Bed 03,'));
+});
+
+test('greetingLine addresses people by first name', () => {
+  assert.equal(greetingLine(at(9, 0), 'Sarah Ahmed'), 'Good morning, Sarah');
+});
+
+test('greetingLine leaves the name off for the system account or a missing name', () => {
+  assert.equal(greetingLine(at(9, 0), 'System Administrator'), 'Good morning');
+  assert.equal(greetingLine(at(14, 0), ''), 'Good afternoon');
+  assert.equal(greetingLine(at(20, 0), undefined), 'Good evening');
+});
+
+test('hasChartData is false for empty or all-zero series', () => {
+  assert.equal(hasChartData([]), false);
+  assert.equal(hasChartData(undefined), false);
+  assert.equal(hasChartData([0, 0, '0']), false);
+  assert.equal(hasChartData([0, 3]), true);
+  assert.equal(hasChartData(['1250.50']), true);
 });

@@ -116,7 +116,7 @@ function openOccupiedBedModal(bed, ward) {
       <div><div class="text-sm text-muted">Patient</div><div>${escapeHtml(admission.patient.firstName)} ${escapeHtml(admission.patient.lastName)}</div></div>
       <div><div class="text-sm text-muted">Doctor</div><div>Dr. ${escapeHtml(admission.doctor.firstName)} ${escapeHtml(admission.doctor.lastName)}</div></div>
       <div><div class="text-sm text-muted">Admitted</div><div>${formatDate(admission.admissionDate)}</div></div>
-      <div><div class="text-sm text-muted">Reason</div><div>${admission.reason || '-'}</div></div>
+      <div><div class="text-sm text-muted">Reason</div><div>${escapeHtml(admission.reason || '-')}</div></div>
     </div>
   ` : `<p class="text-muted">Occupancy details unavailable.</p>`;
 
@@ -131,7 +131,7 @@ function openOccupiedBedModal(bed, ward) {
   });
   overlay.querySelector('#close-btn').addEventListener('click', closeModal);
   overlay.querySelector('#discharge-btn')?.addEventListener('click', async () => {
-    const confirmed = await confirmDialog({ message: `Discharge ${admission.patient.firstName} ${admission.patient.lastName}? The bed will become available.`, confirmLabel: 'Discharge' });
+    const confirmed = await confirmDialog({ message: `Discharge ${escapeHtml(admission.patient.firstName)} ${escapeHtml(admission.patient.lastName)}? The bed will become available.`, confirmLabel: 'Discharge' });
     if (!confirmed) return;
     try {
       await Api.patch(`/admissions/${admission.id}/discharge`, {});
@@ -156,7 +156,7 @@ function openTransferModal(admission) {
         <div class="form-group"><label>New Bed <span class="required">*</span></label>
           <select name="bedId" required>
             <option value="">Select bed</option>
-            ${availableBeds.map((b) => `<option value="${b.id}" data-ward="${b.wardId}">${b.wardName} - Bed ${b.bedNumber}</option>`).join('')}
+            ${availableBeds.map((b) => `<option value="${b.id}" data-ward="${b.wardId}">${escapeHtml(b.wardName)} - Bed ${escapeHtml(b.bedNumber)}</option>`).join('')}
           </select>
         </div>
       </form>
@@ -189,7 +189,7 @@ function openAdmitModal(bed, ward) {
   const doctorOptions = doctors.map((d) => `<option value="${d.id}">Dr. ${escapeHtml(d.firstName)} ${escapeHtml(d.lastName)}</option>`).join('');
 
   const overlay = openModal({
-    title: `Admit Patient - ${ward.name}, Bed ${bed.bedNumber}`,
+    title: `Admit Patient - ${escapeHtml(ward.name)}, Bed ${escapeHtml(bed.bedNumber)}`,
     bodyHtml: `
       <form id="admit-form" novalidate>
         <div class="form-group"><label>Patient <span class="required">*</span></label><select name="patientId" required><option value="">Select patient</option>${patientOptions}</select></div>
@@ -224,7 +224,7 @@ function openAdmitModal(bed, ward) {
 
 function openBedStatusModal(bed) {
   const overlay = openModal({
-    title: `Bed ${bed.bedNumber} Status`,
+    title: `Bed ${escapeHtml(bed.bedNumber)} Status`,
     bodyHtml: `
       <form id="bed-status-form">
         <div class="form-group"><label>Status</label>

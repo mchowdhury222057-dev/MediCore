@@ -22,8 +22,7 @@ const SECONDARY_STATS = [
 ];
 
 if (user) {
-  const firstName = (user.name || '').split(' ')[0];
-  document.getElementById('welcome-heading').textContent = `${greetingFor(new Date())}, ${firstName}`;
+  document.getElementById('welcome-heading').textContent = greetingLine(new Date(), user.name);
   loadDashboard();
 }
 
@@ -48,6 +47,7 @@ async function loadDashboard() {
     document.getElementById('stat-cards').innerHTML = `<div class="empty-state">Couldn't load today's numbers.</div>`;
     document.getElementById('welcome-sub').textContent = todayLabel();
     showApiError(dashRes.reason, "Couldn't load today's numbers.");
+    CHART_IDS.forEach((id) => showChartMessage(id, "Couldn't load charts."));
     return;
   }
 
@@ -61,6 +61,14 @@ async function loadDashboard() {
     console.error('Chart rendering failed:', err);
     showToast('Charts could not be drawn, but the numbers above are up to date.', 'warning');
   }
+}
+
+const CHART_IDS = ['chart-appointments', 'chart-registrations', 'chart-revenue'];
+
+/** Replaces a chart's canvas with a short message so the panel is never blank. */
+function showChartMessage(canvasId, message) {
+  const wrapper = document.getElementById(canvasId)?.closest('.chart-wrapper');
+  if (wrapper) wrapper.innerHTML = `<div class="empty-state">${escapeHtml(message)}</div>`;
 }
 
 function statTile(label, value, sub) {
@@ -107,7 +115,15 @@ function renderCharts(charts) {
   const monthLabel = (m) => new Date(`${m}-01`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   const axes = { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } };
 
-  new Chart(document.getElementById('chart-registrations'), {
+  const counts = (rows, key) => (rows || []).map((r) => r[key]);
+  const empty = {
+    'chart-registrations': !hasChartData(counts(charts.patientRegistrations, 'count')) && 'No patients registered yet.',
+    'chart-appointments': !hasChartData(counts(charts.appointmentStatus, 'count')) && 'No appointments yet.',
+    'chart-revenue': !hasChartData(counts(charts.revenueByMonth, 'amount')) && 'No payments recorded yet.',
+  };
+  Object.entries(empty).forEach(([id, message]) => message && showChartMessage(id, message));
+
+  if (!empty['chart-registrations']) new Chart(document.getElementById('chart-registrations'), {
     type: 'line',
     data: {
       labels: charts.patientRegistrations.map((r) => monthLabel(r.month)),
@@ -124,7 +140,7 @@ function renderCharts(charts) {
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: axes },
   });
 
-  new Chart(document.getElementById('chart-appointments'), {
+  if (!empty['chart-appointments']) new Chart(document.getElementById('chart-appointments'), {
     type: 'doughnut',
     data: {
       labels: charts.appointmentStatus.map((a) => sentenceCase(a.status)),
@@ -142,7 +158,7 @@ function renderCharts(charts) {
     },
   });
 
-  new Chart(document.getElementById('chart-revenue'), {
+  if (!empty['chart-revenue']) new Chart(document.getElementById('chart-revenue'), {
     type: 'bar',
     data: {
       labels: charts.revenueByMonth.map((r) => monthLabel(r.month)),
