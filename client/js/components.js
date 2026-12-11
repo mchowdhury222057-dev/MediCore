@@ -220,6 +220,7 @@ function showToast(message, type = 'default') {
   const container = ensureToastContainer();
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
+  toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
   toast.textContent = message;
   container.appendChild(toast);
   setTimeout(() => {
@@ -244,7 +245,7 @@ function openModal({ title, bodyHtml, footerHtml, size = '' }) {
     <div class="modal-box ${size}">
       <div class="modal-header">
         <h3>${title}</h3>
-        <button class="modal-close" aria-label="Close">&times;</button>
+        <button class="modal-close" aria-label="Close">${icon('close', { size: 18 })}</button>
       </div>
       <div class="modal-body">${bodyHtml}</div>
       ${footerHtml ? `<div class="modal-footer">${footerHtml}</div>` : ''}
@@ -317,16 +318,23 @@ function escapeHtml(str) {
 
 const STATUS_BADGE_MAP = {
   ACTIVE: 'success', INACTIVE: 'muted', SUSPENDED: 'danger',
-  SCHEDULED: 'info', CONFIRMED: 'neutral', COMPLETED: 'success', CANCELLED: 'danger', NO_SHOW: 'warning',
+  SCHEDULED: 'info', CONFIRMED: 'success', COMPLETED: 'neutral', CANCELLED: 'danger', NO_SHOW: 'warning',
   ADMITTED: 'warning', DISCHARGED: 'success', TRANSFERRED: 'info',
   AVAILABLE: 'success', OCCUPIED: 'danger', MAINTENANCE: 'warning', RESERVED: 'info',
   REQUESTED: 'info', IN_PROGRESS: 'warning',
   PENDING: 'warning', PARTIAL: 'info', PAID: 'success',
 };
 
+/** Turns an enum value like SEMI_PRIVATE into "Semi private". */
+function sentenceCase(value) {
+  if (value === null || value === undefined) return '';
+  const text = String(value).replace(/_/g, ' ').toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function statusBadge(status) {
   const cls = STATUS_BADGE_MAP[status] || 'neutral';
-  return `<span class="badge badge-${cls}">${(status || '').replace(/_/g, ' ')}</span>`;
+  return `<span class="badge badge-${cls}">${escapeHtml(sentenceCase(status))}</span>`;
 }
 
 function debounce(fn, delay = 350) {
@@ -341,7 +349,7 @@ function debounce(fn, delay = 350) {
 
 function renderPagination(container, meta, onPageChange) {
   if (!meta || meta.totalPages <= 1) {
-    container.innerHTML = meta ? `<div class="pagination"><span>${meta.total} total record(s)</span></div>` : '';
+    container.innerHTML = meta ? `<div class="pagination"><span>${meta.total} ${meta.total === 1 ? 'record' : 'records'}</span></div>` : '';
     return;
   }
   const { page, totalPages, total } = meta;
@@ -355,11 +363,11 @@ function renderPagination(container, meta, onPageChange) {
   }
   container.innerHTML = `
     <div class="pagination">
-      <span>${total} total record(s) &middot; page ${page} of ${totalPages}</span>
+      <span>${total} records, page ${page} of ${totalPages}</span>
       <div class="pagination-buttons">
-        <button class="btn btn-sm btn-secondary" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>&laquo;</button>
+        <button class="btn btn-sm btn-secondary btn-icon" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''} aria-label="Previous page">${icon('chevron-left', { size: 16 })}</button>
         ${buttons}
-        <button class="btn btn-sm btn-secondary" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>&raquo;</button>
+        <button class="btn btn-sm btn-secondary btn-icon" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''} aria-label="Next page">${icon('chevron-right', { size: 16 })}</button>
       </div>
     </div>
   `;
@@ -368,4 +376,4 @@ function renderPagination(container, meta, onPageChange) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml };
+if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml, sentenceCase };

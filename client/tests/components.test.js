@@ -22,3 +22,23 @@ test('nav icons are unique across items', () => {
 test('nav section labels are sentence case', () => {
   assert.deepEqual(components.NAV_SECTIONS.map((s) => s.label), [null, 'Patient care', 'Clinical', 'Operations', 'Administration']);
 });
+
+test('sentenceCase turns enum values into readable text', () => {
+  assert.equal(components.sentenceCase('SEMI_PRIVATE'), 'Semi private');
+  assert.equal(components.sentenceCase('NO_SHOW'), 'No show');
+  assert.equal(components.sentenceCase(null), '');
+  assert.equal(components.sentenceCase(undefined), '');
+});
+
+test('statusBadge renders sentence-case pills with the spec colours', () => {
+  assert.equal(components.statusBadge('NO_SHOW'), '<span class="badge badge-warning">No show</span>');
+  const confirmed = components.statusBadge('CONFIRMED');
+  assert.ok(confirmed.includes('badge-success') && confirmed.includes('>Confirmed<'));
+  assert.ok(components.statusBadge('COMPLETED').includes('badge-neutral'));
+  assert.ok(components.statusBadge('SCHEDULED').includes('badge-info'));
+  assert.ok(components.statusBadge('CANCELLED').includes('badge-danger'));
+});
+
+test('statusBadge with no status renders an empty neutral pill', () => {
+  assert.equal(components.statusBadge(undefined), '<span class="badge badge-neutral"></span>');
+});
