@@ -52,7 +52,7 @@ async function loadTable() {
   try {
     const res = await Api.get('/appointments', { date: state.date, doctorId: state.doctorId, status: state.status, page: state.page, limit: 10 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">&#128197;</div>No appointments found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">${icon('calendar', { size: 26 })}</div>No appointments found.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((a) => `
         <tr>
@@ -82,7 +82,7 @@ async function loadDayView() {
   try {
     const res = await Api.get('/appointments', { date, doctorId: state.doctorId, status: state.status, limit: 100 });
     if (res.data.length === 0) {
-      container.innerHTML = `<div class="empty-state"><div class="icon">&#128197;</div>No appointments for ${formatDate(date)}.</div>`;
+      container.innerHTML = `<div class="empty-state"><div class="icon">${icon('calendar', { size: 26 })}</div>No appointments for ${formatDate(date)}.</div>`;
       return;
     }
     const sorted = [...res.data].sort((a, b) => a.appointmentTime.localeCompare(b.appointmentTime));

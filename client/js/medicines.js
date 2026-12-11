@@ -24,7 +24,7 @@ async function load() {
   try {
     const res = await Api.get('/medicines', { search: state.search, lowStockOnly: state.lowStockOnly, page: state.page, limit: 10 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">&#128137;</div>No medicines found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">${icon('pharmacy', { size: 26 })}</div>No medicines found.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((m) => {
         const low = m.stockQuantity <= m.minimumStock;

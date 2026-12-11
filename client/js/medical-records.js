@@ -22,7 +22,7 @@ async function loadRecords() {
   try {
     const res = await Api.get('/medical-records', { page: state.page, limit: 10 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="icon">&#128203;</div>No medical records found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="icon">${icon('records', { size: 26 })}</div>No medical records found.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((r) => `
         <tr>

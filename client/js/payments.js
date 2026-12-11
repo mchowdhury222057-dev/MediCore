@@ -9,7 +9,7 @@ async function load() {
   try {
     const res = await Api.get('/payments', { page: state.page, limit: 15 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">&#128179;</div>No payments recorded yet.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">${icon('money', { size: 26 })}</div>No payments recorded yet.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((p) => `
         <tr>

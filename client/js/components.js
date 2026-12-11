@@ -138,6 +138,7 @@ function initLayout({ activeKey, pageTitle }) {
     </header>
   `;
 
+  hydrateIcons();
   wireLayoutEvents();
   loadNotificationIndicator();
   wireGlobalSearch();
@@ -269,7 +270,7 @@ function confirmDialog({ title = 'Are you sure?', message, confirmLabel = 'Delet
       title,
       size: 'modal-sm',
       bodyHtml: `
-        <div class="confirm-modal-icon">${danger ? '&#9888;' : '&#10003;'}</div>
+        <div class="confirm-modal-icon">${icon(danger ? 'alert' : 'check', { size: 22 })}</div>
         <p>${message}</p>
       `,
       footerHtml: `

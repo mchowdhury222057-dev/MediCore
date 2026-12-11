@@ -24,7 +24,7 @@ async function load() {
   try {
     const res = await Api.get('/beds', { wardId: state.wardId, status: state.status });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="icon">&#128715;</div>No beds found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="icon">${icon('bed', { size: 26 })}</div>No beds found.</div></td></tr>`;
       return;
     }
     tbody.innerHTML = res.data.map((b) => `

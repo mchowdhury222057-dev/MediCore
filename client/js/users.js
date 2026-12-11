@@ -15,7 +15,7 @@ async function load() {
   try {
     const res = await Api.get('/users', { search: state.search, role: state.role, page: state.page, limit: 10 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">&#128100;</div>No users found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">${icon('users', { size: 26 })}</div>No users found.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((u) => `
         <tr>

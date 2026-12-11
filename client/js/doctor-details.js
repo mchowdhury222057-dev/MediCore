@@ -33,10 +33,10 @@ function renderHeader(doctor) {
 
 function renderDashboard(data) {
   document.getElementById('doctor-stats').innerHTML = `
-    <div class="card stat-card"><div><div class="stat-value">${data.todayAppointments.length}</div><div class="stat-label">Today's Appointments</div></div><div class="stat-icon blue">&#128197;</div></div>
-    <div class="card stat-card"><div><div class="stat-value">${data.upcomingAppointments.length}</div><div class="stat-label">Upcoming Appointments</div></div><div class="stat-icon cyan">&#128198;</div></div>
-    <div class="card stat-card"><div><div class="stat-value">${data.assignedPatientsCount}</div><div class="stat-label">Assigned Patients</div></div><div class="stat-icon green">&#129658;</div></div>
-    <div class="card stat-card"><div><div class="stat-value">${data.pendingLabResults.length}</div><div class="stat-label">Pending Lab Results</div></div><div class="stat-icon orange">&#129514;</div></div>
+    <div class="card stat-card"><div><div class="stat-value">${data.todayAppointments.length}</div><div class="stat-label">Today's Appointments</div></div><div class="stat-icon blue">${icon('calendar', { size: 20 })}</div></div>
+    <div class="card stat-card"><div><div class="stat-value">${data.upcomingAppointments.length}</div><div class="stat-label">Upcoming Appointments</div></div><div class="stat-icon cyan">${icon('clock', { size: 20 })}</div></div>
+    <div class="card stat-card"><div><div class="stat-value">${data.assignedPatientsCount}</div><div class="stat-label">Assigned Patients</div></div><div class="stat-icon green">${icon('patient', { size: 20 })}</div></div>
+    <div class="card stat-card"><div><div class="stat-value">${data.pendingLabResults.length}</div><div class="stat-label">Pending Lab Results</div></div><div class="stat-icon orange">${icon('flask', { size: 20 })}</div></div>
   `;
 
   document.getElementById('today-appointments').innerHTML = listOrEmpty(data.todayAppointments, (a) => `

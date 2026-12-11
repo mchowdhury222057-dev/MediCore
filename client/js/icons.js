@@ -62,4 +62,12 @@ function icon(name, { size = 18, label = '' } = {}) {
   return `<svg class="i i-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${body}</svg>`;
 }
 
-if (typeof module !== 'undefined') module.exports = { ICONS, icon };
+/** Fills every <el data-icon="name" [data-icon-size="16"]> under root with its SVG. */
+function hydrateIcons(root = document) {
+  root.querySelectorAll('[data-icon]').forEach((el) => {
+    const size = Number(el.dataset.iconSize) || undefined;
+    el.innerHTML = icon(el.dataset.icon, size ? { size } : undefined);
+  });
+}
+
+if (typeof module !== 'undefined') module.exports = { ICONS, icon, hydrateIcons };

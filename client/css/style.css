@@ -380,3 +380,5 @@ img { max-width: 100%; }
 
 /* ─── Login shell helper (kept here so pages/login.html needs no extra file lookup) */
 .auth-page { min-height: 100vh; }
+
+.i-logo { fill: currentColor; stroke: none; }

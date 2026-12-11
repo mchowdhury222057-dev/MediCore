@@ -93,7 +93,7 @@ function renderOverview() {
 
 function renderList(items, renderer, emptyMessage) {
   if (!items || items.length === 0) {
-    return `<div class="card"><div class="empty-state"><div class="icon">&#128203;</div>${emptyMessage}</div></div>`;
+    return `<div class="card"><div class="empty-state"><div class="icon">${icon('records', { size: 26 })}</div>${emptyMessage}</div></div>`;
   }
   return `<div class="card">${items.map(renderer).join('')}</div>`;
 }

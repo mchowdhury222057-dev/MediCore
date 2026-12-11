@@ -6,14 +6,14 @@ if (user) {
 }
 
 const STAT_DEFS = [
-  { key: 'totalPatients', label: 'Total Patients', icon: '&#129658;', color: 'blue' },
-  { key: 'todaysAppointments', label: "Today's Appointments", icon: '&#128197;', color: 'cyan' },
-  { key: 'admittedPatients', label: 'Admitted Patients', icon: '&#127973;', color: 'orange' },
-  { key: 'availableBeds', label: 'Available Beds', icon: '&#128715;', color: 'green' },
-  { key: 'doctorsCount', label: 'Doctors', icon: '&#129658;', color: 'blue' },
-  { key: 'pendingLabTests', label: 'Pending Lab Tests', icon: '&#129514;', color: 'orange' },
-  { key: 'lowStockMedicines', label: 'Low Stock Medicines', icon: '&#128137;', color: 'red' },
-  { key: 'todaysRevenue', label: "Today's Revenue", icon: '&#128176;', color: 'green', currency: true },
+  { key: 'totalPatients', label: 'Total Patients', icon: 'patient', color: 'blue' },
+  { key: 'todaysAppointments', label: "Today's Appointments", icon: 'calendar', color: 'cyan' },
+  { key: 'admittedPatients', label: 'Admitted Patients', icon: 'admission', color: 'orange' },
+  { key: 'availableBeds', label: 'Available Beds', icon: 'bed', color: 'green' },
+  { key: 'doctorsCount', label: 'Doctors', icon: 'doctor', color: 'blue' },
+  { key: 'pendingLabTests', label: 'Pending Lab Tests', icon: 'flask', color: 'orange' },
+  { key: 'lowStockMedicines', label: 'Low Stock Medicines', icon: 'pharmacy', color: 'red' },
+  { key: 'todaysRevenue', label: "Today's Revenue", icon: 'money', color: 'green', currency: true },
 ];
 
 async function loadDashboard() {
@@ -47,7 +47,7 @@ function renderStats(stats) {
           <div class="stat-value">${def.currency ? formatCurrency(value) : value}</div>
           <div class="stat-label">${def.label}</div>
         </div>
-        <div class="stat-icon ${def.color}">${def.icon}</div>
+        <div class="stat-icon ${def.color}">${icon(def.icon, { size: 20 })}</div>
       </div>
     `;
   }).join('');

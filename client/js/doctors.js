@@ -60,7 +60,7 @@ async function loadDoctors() {
 function renderTable(doctors) {
   const tbody = document.getElementById('doctors-tbody');
   if (doctors.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">&#129658;</div>No doctors found.</div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">${icon('doctor', { size: 26 })}</div>No doctors found.</div></td></tr>`;
     return;
   }
   tbody.innerHTML = doctors.map((d) => `

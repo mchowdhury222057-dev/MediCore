@@ -39,7 +39,7 @@ async function loadAll() {
 function renderWards() {
   const container = document.getElementById('wards-container');
   if (wards.length === 0) {
-    container.innerHTML = `<div class="card"><div class="empty-state"><div class="icon">&#128715;</div>No wards configured yet.</div></div>`;
+    container.innerHTML = `<div class="card"><div class="empty-state"><div class="icon">${icon('bed', { size: 26 })}</div>No wards configured yet.</div></div>`;
     return;
   }
   container.innerHTML = wards.map((ward) => {

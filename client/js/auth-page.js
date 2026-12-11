@@ -1,3 +1,5 @@
+hydrateIcons();
+
 if (Auth.isLoggedIn()) {
   location.href = 'dashboard.html';
 }

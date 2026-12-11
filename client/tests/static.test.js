@@ -112,6 +112,21 @@ test('icons.js loads before components.js on every page', () => {
   assert.deepEqual(offenders, []);
 });
 
+test('no emoji in client', () => {
+  const offenders = readClientFiles(['pages', 'js', 'index.html'], ['.html', '.js'])
+    .map((f) => {
+      const decoded = f.text.replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (m, n) => {
+        const cp = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n);
+        return /\p{Extended_Pictographic}/u.test(String.fromCodePoint(cp)) ? ` ${m} ` : '';
+      });
+      const hits = (decoded.match(/&#(x[0-9a-f]+|[0-9]+);|\p{Extended_Pictographic}/giu) || []);
+      return { rel: f.rel, hits: [...new Set(hits)] };
+    })
+    .filter((f) => f.hits.length)
+    .map((f) => `${f.rel}: ${f.hits.join(' ')}`);
+  assert.deepEqual(offenders, []);
+});
+
 test('dashboard loads local Chart.js', () => {
   const html = fs.readFileSync(path.join(CLIENT, 'pages/dashboard.html'), 'utf8');
   assert.ok(html.includes('src="../assets/vendor/chart.umd.min.js"'));

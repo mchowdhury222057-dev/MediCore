@@ -14,7 +14,7 @@ async function loadDepartments() {
   try {
     const res = await Api.get('/departments');
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">&#127978;</div>No departments found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">${icon('department', { size: 26 })}</div>No departments found.</div></td></tr>`;
       return;
     }
     tbody.innerHTML = res.data.map((d) => `

@@ -28,7 +28,7 @@ async function load() {
   try {
     const res = await Api.get('/prescriptions', { status: state.status, page: state.page, limit: 10 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">&#128138;</div>No prescriptions found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">${icon('prescription', { size: 26 })}</div>No prescriptions found.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((rx) => `
         <tr>

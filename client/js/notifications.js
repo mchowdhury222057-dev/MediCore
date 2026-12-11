@@ -1,8 +1,8 @@
 const user = initLayout({ activeKey: 'dashboard', pageTitle: 'Notifications' });
 
 const TYPE_ICON = {
-  APPOINTMENT: '&#128197;', LAB_RESULT: '&#129514;', STOCK: '&#128137;',
-  PAYMENT: '&#128179;', ADMISSION: '&#127973;', GENERAL: '&#128276;',
+  APPOINTMENT: 'calendar', LAB_RESULT: 'flask', STOCK: 'pharmacy',
+  PAYMENT: 'money', ADMISSION: 'admission', GENERAL: 'bell',
 };
 
 if (user) {
@@ -15,12 +15,12 @@ async function load() {
   try {
     const res = await Api.get('/notifications', { limit: 50 });
     if (res.data.length === 0) {
-      container.innerHTML = `<div class="empty-state"><div class="icon">&#128276;</div>No notifications yet.</div>`;
+      container.innerHTML = `<div class="empty-state"><div class="icon">${icon('bell', { size: 26 })}</div>No notifications yet.</div>`;
       return;
     }
     container.innerHTML = res.data.map((n) => `
       <div class="notif-item ${n.isRead ? '' : 'unread'}" data-id="${n.id}">
-        <div class="notif-icon">${TYPE_ICON[n.type] || TYPE_ICON.GENERAL}</div>
+        <div class="notif-icon">${icon(TYPE_ICON[n.type] || TYPE_ICON.GENERAL, { size: 18 })}</div>
         <div style="flex:1;">
           <div class="flex justify-between items-center">
             <strong style="font-size:13px;">${escapeHtml(n.title)}</strong>

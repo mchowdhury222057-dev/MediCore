@@ -13,7 +13,7 @@ async function load() {
   try {
     const res = await Api.get('/audit-logs', { search: state.search, entity: state.entity, page: state.page, limit: 20 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="icon">&#128272;</div>No audit log entries found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="icon">${icon('audit', { size: 26 })}</div>No audit log entries found.</div></td></tr>`;
     } else {
       tbody.innerHTML = res.data.map((log) => `
         <tr>
