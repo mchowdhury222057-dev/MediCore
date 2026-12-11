@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Settings - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .settings-link { display:flex; align-items:center; justify-content:space-between; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-md); margin-bottom:10px; }
+    .settings-link:hover { background:var(--color-bg); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content" style="max-width:680px;">
+        <div class="page-header">
+          <div>
+            <h1>Settings</h1>
+            <div class="subtitle">Application and hospital configuration.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3>Hospital Information</h3>
+          <div class="info-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
+            <div><div class="text-sm text-muted">Application</div><div>MediCore Hospital Management System</div></div>
+            <div><div class="text-sm text-muted">Version</div><div>1.0.0</div></div>
+            <div><div class="text-sm text-muted">Tagline</div><div>Smarter Hospital Management, Better Patient Care.</div></div>
+            <div><div class="text-sm text-muted">Support</div><div>admin@medicore.com</div></div>
+          </div>
+        </div>
+
+        <div class="card" id="admin-settings" hidden>
+          <h3>Administration</h3>
+          <div style="margin-top:14px;">
+            <a class="settings-link" href="users.html"><span>Manage Users &amp; Roles</span><span>&rarr;</span></a>
+            <a class="settings-link" href="departments.html"><span>Manage Departments</span><span>&rarr;</span></a>
+            <a class="settings-link" href="wards.html"><span>Manage Wards &amp; Beds</span><span>&rarr;</span></a>
+            <a class="settings-link" href="audit-logs.html"><span>View Audit Logs</span><span>&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3>Your Account</h3>
+          <div style="margin-top:14px;">
+            <a class="settings-link" href="profile.html"><span>Profile &amp; Password</span><span>&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "medicore-hms",
+  "version": "1.0.0",
+  "description": "MediCore - Hospital Management System",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix server",
+    "server": "npm run dev --prefix server",
+    "client": "npx http-server client -p 5500 -c-1",
+    "db:migrate": "npm run db:migrate --prefix server",
+    "db:seed": "npm run db:seed --prefix server",
+    "db:studio": "npm run db:studio --prefix server",
+    "db:generate": "npm run db:generate --prefix server",
+    "install:server": "npm install --prefix server"
+  }
+}

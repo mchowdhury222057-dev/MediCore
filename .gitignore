@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.local
+*.log
+npm-debug.log*
+
+# Prisma
+server/prisma/dev.db
+server/prisma/dev.db-journal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+
+# Build
+dist/
+build/

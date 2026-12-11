@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Billing - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Billing</h1>
+            <div class="subtitle">Create invoices and track payment status.</div>
+          </div>
+          <button class="btn btn-primary" id="add-invoice-btn" hidden>+ Create Invoice</button>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="search-box"><span class="icon">&#128269;</span><input type="text" id="search-input" placeholder="Search by invoice number or patient..." /></div>
+              <select id="status-filter" style="width:auto;">
+                <option value="">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="PARTIAL">Partial</option>
+                <option value="PAID">Paid</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Invoice #</th><th>Patient</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="invoices-tbody"><tr><td colspan="7"><div class="loading-row"><div class="spinner"></div> Loading invoices...</div></td></tr></tbody>
+            </table>
+          </div>
+          <div id="pagination-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/billing.js"></script>
+</body>
+</html>

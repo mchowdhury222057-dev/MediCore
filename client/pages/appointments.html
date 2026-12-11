@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Appointments - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .view-toggle { display:flex; gap:4px; background:var(--color-bg); border-radius:var(--radius-sm); padding:3px; }
+    .view-toggle button { border:none; background:none; padding:6px 12px; font-size:12px; font-weight:600; border-radius:6px; cursor:pointer; color:var(--color-text-muted); }
+    .view-toggle button.active { background:#fff; color:var(--color-primary); box-shadow:var(--shadow-sm); }
+    .day-slot { display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--color-border); }
+    .day-slot:last-child { border-bottom:none; }
+    .day-slot .slot-time { width:64px; font-weight:700; color:var(--color-navy); font-size:13px; flex-shrink:0; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Appointments</h1>
+            <div class="subtitle">Schedule and manage patient appointments.</div>
+          </div>
+          <button class="btn btn-primary" id="add-appt-btn" hidden>+ Book Appointment</button>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input type="date" id="date-filter" style="width:auto;" />
+              <select id="doctor-filter" style="width:auto;"><option value="">All Doctors</option></select>
+              <select id="status-filter" style="width:auto;">
+                <option value="">All Statuses</option>
+                <option value="SCHEDULED">Scheduled</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="NO_SHOW">No Show</option>
+              </select>
+            </div>
+            <div class="view-toggle">
+              <button class="active" data-view="table">Table</button>
+              <button data-view="day">Day View</button>
+            </div>
+          </div>
+
+          <div id="table-view">
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>Code</th><th>Patient</th><th>Doctor</th><th>Department</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="appt-tbody"><tr><td colspan="8"><div class="loading-row"><div class="spinner"></div> Loading appointments...</div></td></tr></tbody>
+              </table>
+            </div>
+            <div id="pagination-container"></div>
+          </div>
+
+          <div id="day-view" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/appointments.js"></script>
+</body>
+</html>

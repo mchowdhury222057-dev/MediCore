@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pharmacy - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Pharmacy</h1>
+            <div class="subtitle">Dispense medicines and monitor stock levels.</div>
+          </div>
+          <div class="flex gap-8">
+            <button class="btn btn-secondary" id="restock-btn">Restock Medicine</button>
+            <button class="btn btn-primary" id="dispense-btn">Dispense Medicine</button>
+          </div>
+        </div>
+
+        <div class="grid stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+          <div class="card stat-card"><div><div class="stat-value" id="low-stock-count">-</div><div class="stat-label">Low Stock Medicines</div></div><div class="stat-icon red">&#9888;</div></div>
+          <div class="card stat-card"><div><div class="stat-value" id="expired-count">-</div><div class="stat-label">Expired Medicines</div></div><div class="stat-icon orange">&#8987;</div></div>
+          <div class="card stat-card"><div><div class="stat-value" id="txn-count">-</div><div class="stat-label">Recent Transactions</div></div><div class="stat-icon blue">&#128203;</div></div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card">
+            <h3>Low Stock Medicines</h3>
+            <div class="table-wrapper" style="margin-top:12px;">
+              <table class="data-table">
+                <thead><tr><th>Medicine</th><th>Stock</th><th>Minimum</th></tr></thead>
+                <tbody id="low-stock-tbody"><tr><td colspan="3"><div class="loading-row"><div class="spinner"></div> Loading...</div></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Expired Medicines</h3>
+            <div class="table-wrapper" style="margin-top:12px;">
+              <table class="data-table">
+                <thead><tr><th>Medicine</th><th>Expired On</th><th>Stock</th></tr></thead>
+                <tbody id="expired-tbody"><tr><td colspan="3"><div class="loading-row"><div class="spinner"></div> Loading...</div></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3>Recent Transactions</h3>
+          <div class="table-wrapper" style="margin-top:12px;">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Medicine</th><th>Type</th><th>Quantity</th><th>By</th></tr></thead>
+              <tbody id="txn-tbody"><tr><td colspan="5"><div class="loading-row"><div class="spinner"></div> Loading...</div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/pharmacy.js"></script>
+</body>
+</html>

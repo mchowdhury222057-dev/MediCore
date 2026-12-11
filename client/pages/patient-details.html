@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Details - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .patient-header { display:flex; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
+    .patient-avatar { width:64px; height:64px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; flex-shrink:0; }
+    .tab-bar { display:flex; gap:4px; border-bottom:1px solid var(--color-border); margin-bottom:20px; overflow-x:auto; }
+    .tab-btn { padding:10px 16px; border:none; background:none; cursor:pointer; font-size:13px; font-weight:600; color:var(--color-text-muted); border-bottom:2px solid transparent; white-space:nowrap; }
+    .tab-btn.active { color:var(--color-primary); border-bottom-color:var(--color-primary); }
+    .info-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    @media (max-width:640px){ .info-grid{ grid-template-columns:1fr; } }
+    .info-item .info-label { font-size:11px; color:var(--color-text-muted); font-weight:600; text-transform:uppercase; margin-bottom:2px; }
+    .info-item .info-value { font-size:14px; color:var(--color-navy); }
+    .record-item { border:1px solid var(--color-border); border-radius:var(--radius-md); padding:14px; margin-bottom:10px; }
+    .record-item .record-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <a href="patients.html" class="btn-link" style="padding-left:0;">&larr; Back to Patients</a>
+
+        <div class="patient-header" style="margin-top:12px;" id="patient-header">
+          <div class="loading-row"><div class="spinner"></div> Loading patient...</div>
+        </div>
+
+        <div class="tab-bar" id="tab-bar" hidden>
+          <button class="tab-btn active" data-tab="overview">Overview</button>
+          <button class="tab-btn" data-tab="appointments">Appointments</button>
+          <button class="tab-btn" data-tab="records">Medical Records</button>
+          <button class="tab-btn" data-tab="prescriptions">Prescriptions</button>
+          <button class="tab-btn" data-tab="labs">Lab Results</button>
+          <button class="tab-btn" data-tab="admissions">Admissions</button>
+          <button class="tab-btn" data-tab="invoices">Invoices</button>
+        </div>
+
+        <div id="tab-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/patient-details.js"></script>
+</body>
+</html>

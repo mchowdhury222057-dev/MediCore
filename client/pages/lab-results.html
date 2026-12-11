@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Results - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Lab Results</h1>
+            <div class="subtitle">Track and enter laboratory test results.</div>
+          </div>
+        </div>
+
+        <div class="grid stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+          <div class="card stat-card"><div><div class="stat-value" id="count-pending">-</div><div class="stat-label">Pending Tests</div></div><div class="stat-icon orange">&#8987;</div></div>
+          <div class="card stat-card"><div><div class="stat-value" id="count-progress">-</div><div class="stat-label">In Progress</div></div><div class="stat-icon blue">&#128260;</div></div>
+          <div class="card stat-card"><div><div class="stat-value" id="count-completed">-</div><div class="stat-label">Completed</div></div><div class="stat-icon green">&#9989;</div></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <select id="status-filter" style="width:auto;">
+                <option value="">All Statuses</option>
+                <option value="REQUESTED">Requested</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Patient</th><th>Test</th><th>Doctor</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="results-tbody"><tr><td colspan="6"><div class="loading-row"><div class="spinner"></div> Loading results...</div></td></tr></tbody>
+            </table>
+          </div>
+          <div id="pagination-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/lab-results.js"></script>
+</body>
+</html>

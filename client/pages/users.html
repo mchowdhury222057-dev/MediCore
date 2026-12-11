@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Users - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Users</h1>
+            <div class="subtitle">Manage staff accounts and system roles.</div>
+          </div>
+          <button class="btn btn-primary" id="add-user-btn">+ Add User</button>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="search-box"><span class="icon">&#128269;</span><input type="text" id="search-input" placeholder="Search by name or email..." /></div>
+              <select id="role-filter" style="width:auto;">
+                <option value="">All Roles</option>
+                <option value="SUPER_ADMIN">Super Admin</option>
+                <option value="ADMIN">Admin</option>
+                <option value="DOCTOR">Doctor</option>
+                <option value="NURSE">Nurse</option>
+                <option value="PHARMACIST">Pharmacist</option>
+                <option value="LAB_TECHNICIAN">Lab Technician</option>
+                <option value="ACCOUNTANT">Accountant</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+              <tbody id="users-tbody"><tr><td colspan="6"><div class="loading-row"><div class="spinner"></div> Loading users...</div></td></tr></tbody>
+            </table>
+          </div>
+          <div id="pagination-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/users.js"></script>
+</body>
+</html>

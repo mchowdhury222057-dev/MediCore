@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-brand-panel">
+      <div class="brand-logo"><span class="logo-mark">&#10010;</span> MediCore</div>
+      <h1>Smarter Hospital Management, Better Patient Care.</h1>
+      <p class="tagline">One platform for patients, doctors, pharmacy, laboratory, billing and hospital operations.</p>
+      <div class="brand-feature-list">
+        <div class="feature"><span class="dot"></span> Role-based access for every hospital department</div>
+        <div class="feature"><span class="dot"></span> Real-time bed occupancy and pharmacy stock tracking</div>
+        <div class="feature"><span class="dot"></span> End-to-end patient workflow from registration to discharge</div>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-form-card">
+        <div class="mobile-brand"><span class="logo-mark" style="background:var(--color-primary);color:#fff;width:28px;height:28px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">&#10010;</span> MediCore</div>
+        <h2>Welcome back</h2>
+        <p class="form-subtitle">Sign in to access your hospital dashboard.</p>
+
+        <div class="auth-error" id="login-error" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@medicore.com" required autocomplete="username" />
+            <div class="field-error" id="email-error">Enter a valid email address</div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password <span class="required">*</span></label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+            <div class="field-error" id="password-error">Password is required</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="login-submit" style="justify-content:center;padding:11px;">
+            Sign In
+          </button>
+        </form>
+
+        <div class="demo-accounts">
+          <strong>Demo accounts (password: <code>Demo@123</code>)</strong>
+          superadmin@medicore.com &middot; admin@medicore.com &middot; doctor@medicore.com<br />
+          nurse@medicore.com &middot; pharmacist@medicore.com &middot; lab@medicore.com &middot; accountant@medicore.com
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/auth-page.js"></script>
+</body>
+</html>

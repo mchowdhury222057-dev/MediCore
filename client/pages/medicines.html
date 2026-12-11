@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medicines - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Medicines</h1>
+            <div class="subtitle">Manage the medicine catalog and inventory.</div>
+          </div>
+          <button class="btn btn-primary" id="add-med-btn" hidden>+ Add Medicine</button>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="search-box"><span class="icon">&#128269;</span><input type="text" id="search-input" placeholder="Search by name, generic, manufacturer..." /></div>
+              <label class="checkbox-row text-sm"><input type="checkbox" id="low-stock-only" /> Low stock only</label>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Medicine</th><th>Generic Name</th><th>Category</th><th>Stock</th><th>Unit Price</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="med-tbody"><tr><td colspan="8"><div class="loading-row"><div class="spinner"></div> Loading medicines...</div></td></tr></tbody>
+            </table>
+          </div>
+          <div id="pagination-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/medicines.js"></script>
+</body>
+</html>

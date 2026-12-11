@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctors - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Doctors</h1>
+            <div class="subtitle">Manage doctor profiles and specializations.</div>
+          </div>
+          <button class="btn btn-primary" id="add-doctor-btn" hidden>+ Add Doctor</button>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <span class="icon">&#128269;</span>
+                <input type="text" id="search-input" placeholder="Search by name, code, specialization..." />
+              </div>
+              <select id="department-filter" style="width:auto;"><option value="">All Departments</option></select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Doctor ID</th><th>Name</th><th>Specialization</th><th>Department</th><th>Phone</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="doctors-tbody">
+                <tr><td colspan="7"><div class="loading-row"><div class="spinner"></div> Loading doctors...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="pagination-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/doctors.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wards & Beds - MediCore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/modal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-sidebar"></div>
+    <div class="main-content">
+      <div id="app-topbar"></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Wards &amp; Beds</h1>
+            <div class="subtitle">Visual bed occupancy across all wards. Click a bed to take action.</div>
+          </div>
+          <div class="flex gap-8">
+            <a href="beds.html" class="btn btn-secondary">Table View</a>
+            <button class="btn btn-primary" id="add-ward-btn" hidden>+ Add Ward</button>
+          </div>
+        </div>
+
+        <div class="flex gap-16" style="margin-bottom:16px;flex-wrap:wrap;">
+          <div class="flex items-center gap-8 text-sm"><span class="bed-tile available" style="width:16px;height:16px;padding:0;"></span> Available</div>
+          <div class="flex items-center gap-8 text-sm"><span class="bed-tile occupied" style="width:16px;height:16px;padding:0;"></span> Occupied</div>
+          <div class="flex items-center gap-8 text-sm"><span class="bed-tile maintenance" style="width:16px;height:16px;padding:0;"></span> Maintenance</div>
+          <div class="flex items-center gap-8 text-sm"><span class="bed-tile reserved" style="width:16px;height:16px;padding:0;"></span> Reserved</div>
+        </div>
+
+        <div id="wards-container">
+          <div class="loading-row"><div class="spinner"></div> Loading wards...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/wards.js"></script>
+</body>
+</html>
