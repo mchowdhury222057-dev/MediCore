@@ -5,42 +5,42 @@
 const NAV_SECTIONS = [
   {
     label: null,
-    items: [{ key: 'dashboard', label: 'Dashboard', icon: '&#128202;', href: 'dashboard.html', roles: null }],
+    items: [{ key: 'dashboard', label: 'Dashboard', icon: 'dashboard', href: 'dashboard.html', roles: null }],
   },
   {
-    label: 'Patient Care',
+    label: 'Patient care',
     items: [
-      { key: 'patients', label: 'Patients', icon: '&#129658;', href: 'patients.html', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
-      { key: 'appointments', label: 'Appointments', icon: '&#128197;', href: 'appointments.html', roles: ['ADMIN', 'DOCTOR'] },
-      { key: 'medical-records', label: 'Medical Records', icon: '&#128203;', href: 'medical-records.html', roles: ['DOCTOR', 'NURSE'] },
-      { key: 'admissions', label: 'Admissions', icon: '&#127973;', href: 'admissions.html', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
+      { key: 'patients', label: 'Patients', icon: 'patient', href: 'patients.html', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
+      { key: 'appointments', label: 'Appointments', icon: 'appointment', href: 'appointments.html', roles: ['ADMIN', 'DOCTOR'] },
+      { key: 'medical-records', label: 'Medical records', icon: 'records', href: 'medical-records.html', roles: ['DOCTOR', 'NURSE'] },
+      { key: 'admissions', label: 'Admissions', icon: 'admission', href: 'admissions.html', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
     ],
   },
   {
     label: 'Clinical',
     items: [
-      { key: 'doctors', label: 'Doctors', icon: '&#129658;', href: 'doctors.html', roles: ['ADMIN', 'DOCTOR'] },
-      { key: 'laboratory', label: 'Laboratory', icon: '&#129514;', href: 'laboratory.html', roles: ['DOCTOR', 'LAB_TECHNICIAN'] },
-      { key: 'prescriptions', label: 'Prescriptions', icon: '&#128138;', href: 'prescriptions.html', roles: ['DOCTOR', 'PHARMACIST'] },
+      { key: 'doctors', label: 'Doctors', icon: 'doctor', href: 'doctors.html', roles: ['ADMIN', 'DOCTOR'] },
+      { key: 'laboratory', label: 'Laboratory', icon: 'lab', href: 'laboratory.html', roles: ['DOCTOR', 'LAB_TECHNICIAN'] },
+      { key: 'prescriptions', label: 'Prescriptions', icon: 'prescription', href: 'prescriptions.html', roles: ['DOCTOR', 'PHARMACIST'] },
     ],
   },
   {
     label: 'Operations',
     items: [
-      { key: 'pharmacy', label: 'Pharmacy', icon: '&#128137;', href: 'pharmacy.html', roles: ['PHARMACIST'] },
-      { key: 'billing', label: 'Billing', icon: '&#128179;', href: 'billing.html', roles: ['ADMIN', 'ACCOUNTANT'] },
-      { key: 'reports', label: 'Reports', icon: '&#128200;', href: 'reports.html', roles: ['ADMIN', 'ACCOUNTANT'] },
+      { key: 'pharmacy', label: 'Pharmacy', icon: 'pharmacy', href: 'pharmacy.html', roles: ['PHARMACIST'] },
+      { key: 'billing', label: 'Billing', icon: 'billing', href: 'billing.html', roles: ['ADMIN', 'ACCOUNTANT'] },
+      { key: 'reports', label: 'Reports', icon: 'reports', href: 'reports.html', roles: ['ADMIN', 'ACCOUNTANT'] },
     ],
   },
   {
     label: 'Administration',
     items: [
-      { key: 'users', label: 'Users', icon: '&#128100;', href: 'users.html', roles: [] },
-      { key: 'nurses', label: 'Nurses', icon: '&#127991;', href: 'nurses.html', roles: [] },
-      { key: 'departments', label: 'Departments', icon: '&#127978;', href: 'departments.html', roles: [] },
-      { key: 'wards', label: 'Wards & Beds', icon: '&#128715;', href: 'wards.html', roles: ['ADMIN', 'NURSE'] },
-      { key: 'audit-logs', label: 'Audit Logs', icon: '&#128272;', href: 'audit-logs.html', roles: [] },
-      { key: 'settings', label: 'Settings', icon: '&#9881;', href: 'settings.html', roles: [] },
+      { key: 'users', label: 'Users', icon: 'users', href: 'users.html', roles: [] },
+      { key: 'nurses', label: 'Nurses', icon: 'nurse', href: 'nurses.html', roles: [] },
+      { key: 'departments', label: 'Departments', icon: 'department', href: 'departments.html', roles: [] },
+      { key: 'wards', label: 'Wards & beds', icon: 'bed', href: 'wards.html', roles: ['ADMIN', 'NURSE'] },
+      { key: 'audit-logs', label: 'Audit logs', icon: 'audit', href: 'audit-logs.html', roles: [] },
+      { key: 'settings', label: 'Settings', icon: 'settings', href: 'settings.html', roles: [] },
     ],
   },
 ];
@@ -86,8 +86,8 @@ function initLayout({ activeKey, pageTitle }) {
     const itemsHtml = items
       .map(
         (item) => `
-        <a class="sidebar-link ${item.key === activeKey ? 'active' : ''}" href="${item.href}">
-          <span class="icon">${item.icon}</span><span>${item.label}</span>
+        <a class="sidebar-link ${item.key === activeKey ? 'active' : ''}" href="${item.href}"${item.key === activeKey ? ' aria-current="page"' : ''}>
+          ${icon(item.icon)}<span>${escapeHtml(item.label)}</span>
         </a>`
       )
       .join('');
@@ -96,11 +96,11 @@ function initLayout({ activeKey, pageTitle }) {
 
   sidebarEl.innerHTML = `
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <span class="logo-mark">&#10010;</span>
+      <a class="sidebar-brand" href="dashboard.html">
+        <span class="logo-mark">${icon('logo', { size: 16 })}</span>
         <span>MediCore</span>
-      </div>
-      <nav class="sidebar-nav">${sectionsHtml}</nav>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main">${sectionsHtml}</nav>
       <div class="sidebar-footer">MediCore HMS v1.0</div>
     </aside>
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
@@ -109,29 +109,29 @@ function initLayout({ activeKey, pageTitle }) {
   topbarEl.innerHTML = `
     <header class="topbar">
       <div class="topbar-left">
-        <button id="sidebar-toggle" aria-label="Toggle menu">&#9776;</button>
-        <div class="topbar-title">${pageTitle || ''}</div>
+        <button id="sidebar-toggle" aria-label="Open menu">${icon('menu', { size: 20 })}</button>
+        <div class="topbar-title">${escapeHtml(pageTitle || '')}</div>
         <div class="topbar-search">
-          <span class="icon">&#128269;</span>
-          <input type="text" id="global-search" placeholder="Search patients, doctors, appointments..." />
+          <span class="icon">${icon('search', { size: 16 })}</span>
+          <input type="text" id="global-search" placeholder="Search patients by name, ID or phone" aria-label="Search patients" />
         </div>
       </div>
       <div class="topbar-right">
         <button class="icon-btn" id="notif-btn" aria-label="Notifications">
-          &#128276;
+          ${icon('bell', { size: 20 })}
           <span class="notif-dot" id="notif-dot" hidden></span>
         </button>
-        <div class="user-menu" id="user-menu">
-          <div class="avatar">${initials(user.name)}</div>
+        <div class="user-menu" id="user-menu" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">
+          <div class="avatar">${escapeHtml(initials(user.name))}</div>
           <div class="user-meta">
-            <span class="name">${user.name}</span>
-            <span class="role">${roleLabel(user.role)}</span>
+            <span class="name">${escapeHtml(user.name)}</span>
+            <span class="role">${escapeHtml(roleLabel(user.role))}</span>
           </div>
-          <div class="dropdown-menu" id="user-dropdown" hidden>
-            <div class="dropdown-item" onclick="location.href='profile.html'">&#128100; My Profile</div>
-            <div class="dropdown-item" onclick="location.href='settings.html'">&#9881; Settings</div>
+          <div class="dropdown-menu" id="user-dropdown" role="menu" hidden>
+            <a class="dropdown-item" role="menuitem" href="profile.html">${icon('user', { size: 16 })} My profile</a>
+            <a class="dropdown-item" role="menuitem" href="settings.html">${icon('settings', { size: 16 })} Settings</a>
             <hr />
-            <div class="dropdown-item" id="logout-btn">&#8618; Logout</div>
+            <button type="button" class="dropdown-item" role="menuitem" id="logout-btn">${icon('logout', { size: 16 })} Log out</button>
           </div>
         </div>
       </div>
@@ -159,13 +159,26 @@ function wireLayoutEvents() {
 
   const userMenu = document.getElementById('user-menu');
   const dropdown = document.getElementById('user-dropdown');
+  const setMenuOpen = (open) => {
+    if (!dropdown) return;
+    dropdown.hidden = !open;
+    userMenu.setAttribute('aria-expanded', String(open));
+  };
   userMenu?.addEventListener('click', (e) => {
+    if (e.target.closest('.dropdown-menu')) return;
     e.stopPropagation();
-    dropdown.hidden = !dropdown.hidden;
+    setMenuOpen(dropdown.hidden);
   });
-  document.addEventListener('click', () => {
-    if (dropdown) dropdown.hidden = true;
+  userMenu?.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === userMenu) {
+      e.preventDefault();
+      setMenuOpen(dropdown.hidden);
+    } else if (e.key === 'Escape') {
+      setMenuOpen(false);
+      userMenu.focus();
+    }
   });
+  document.addEventListener('click', () => setMenuOpen(false));
 
   document.getElementById('logout-btn')?.addEventListener('click', () => Auth.logout());
   document.getElementById('notif-btn')?.addEventListener('click', () => (location.href = 'notifications.html'));
@@ -354,3 +367,5 @@ function renderPagination(container, meta, onPageChange) {
     btn.addEventListener('click', () => onPageChange(Number(btn.dataset.page)));
   });
 }
+
+if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml };
