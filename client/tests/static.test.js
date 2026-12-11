@@ -101,6 +101,17 @@ test('no uppercase transforms in css', () => {
   assert.deepEqual(offenders, []);
 });
 
+test('icons.js loads before components.js on every page', () => {
+  const offenders = readClientFiles(['pages'], ['.html'])
+    .filter((f) => f.text.includes('js/components.js'))
+    .filter((f) => {
+      const i = f.text.indexOf('js/icons.js');
+      return i === -1 || i > f.text.indexOf('js/components.js');
+    })
+    .map((f) => f.rel);
+  assert.deepEqual(offenders, []);
+});
+
 test('dashboard loads local Chart.js', () => {
   const html = fs.readFileSync(path.join(CLIENT, 'pages/dashboard.html'), 'utf8');
   assert.ok(html.includes('src="../assets/vendor/chart.umd.min.js"'));
