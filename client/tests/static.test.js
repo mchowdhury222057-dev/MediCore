@@ -50,6 +50,57 @@ test('vendored assets exist', () => {
   minSize('assets/vendor/chart.umd.min.js', 10 * 1024);
 });
 
+const OLD_PALETTE = ['#2563eb', '#1d4ed8', '#eff6ff', '#dbeafe', '#0f172a', '#1e293b', '#64748b', '#e2e8f0',
+  '#f8fafc', '#16a34a', '#dcfce7', '#d97706', '#fef3c7', '#dc2626', '#fee2e2', '#0891b2', '#e0f2fe', '#bbf7d0',
+  '#15803d', '#fecaca', '#b91c1c', '#fde68a', '#b45309', '#bae6fd', '#0e7490'];
+
+function filesWithOldPalette(files) {
+  return files
+    .map((f) => ({ rel: f.rel, hits: OLD_PALETTE.filter((hex) => new RegExp(`${hex}(?![0-9a-f])`, 'i').test(f.text)) }))
+    .filter((f) => f.hits.length)
+    .map((f) => `${f.rel}: ${f.hits.join(' ')}`);
+}
+
+const STYLE = () => fs.readFileSync(path.join(CLIENT, 'css/style.css'), 'utf8');
+
+test('style.css declares Plex @font-face for 400/500/600/700', () => {
+  const blocks = STYLE().match(/@font-face\s*{[^}]*}/g) || [];
+  for (const w of [400, 500, 600, 700]) {
+    const block = blocks.find((b) => b.includes(`ibm-plex-sans-latin-${w}-normal.woff2`));
+    assert.ok(block, `no @font-face for weight ${w}`);
+    assert.match(block, /font-family:\s*'IBM Plex Sans'/);
+    assert.match(block, new RegExp(`url\\('\\.\\./assets/fonts/ibm-plex-sans-latin-${w}-normal\\.woff2'\\)`));
+    assert.match(block, /font-display:\s*swap/);
+    assert.match(block, new RegExp(`font-weight:\\s*${w}`));
+  }
+});
+
+test('tokens match the spec palette', () => {
+  const root = (STYLE().match(/:root\s*{[^}]*}/) || [''])[0];
+  const expected = {
+    '--color-primary': '#1C6B5E', '--color-primary-dark': '#12574C', '--color-primary-light': '#E3F0EC',
+    '--color-bg': '#F7F9F8', '--color-surface': '#FFFFFF', '--color-border': '#DCE6E2',
+    '--color-text': '#16242B', '--color-text-muted': '#5E7077',
+    '--color-warning': '#8A5A0B', '--color-warning-light': '#FBEFD6', '--color-accent-amber': '#E8B04B',
+    '--color-danger': '#A3322A', '--color-danger-light': '#FBE3E1',
+    '--color-info': '#1F5F8B', '--color-info-light': '#E2EEF7',
+    '--color-bed-free-outline': '#A9C7BF',
+  };
+  for (const [name, value] of Object.entries(expected)) {
+    assert.match(root, new RegExp(`${name}:\\s*${value};`, 'i'), `${name} should be ${value}`);
+  }
+});
+
+test('no old palette hex in css', () => {
+  assert.deepEqual(filesWithOldPalette(readClientFiles(['css'], ['.css'])), []);
+});
+
+test('no uppercase transforms in css', () => {
+  const offenders = readClientFiles(['css', 'pages'], ['.css', '.html'])
+    .filter((f) => /text-transform:\s*uppercase/i.test(f.text)).map((f) => f.rel);
+  assert.deepEqual(offenders, []);
+});
+
 test('dashboard loads local Chart.js', () => {
   const html = fs.readFileSync(path.join(CLIENT, 'pages/dashboard.html'), 'utf8');
   assert.ok(html.includes('src="../assets/vendor/chart.umd.min.js"'));

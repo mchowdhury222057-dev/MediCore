@@ -45,9 +45,7 @@
 .sidebar-section-label {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #64748b;
+  color: var(--color-text-muted);
   padding: 16px 12px 6px;
 }
 
@@ -79,7 +77,7 @@
 .sidebar-footer {
   padding: 14px 20px;
   font-size: 11px;
-  color: #64748b;
+  color: var(--color-text-muted);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -301,9 +299,9 @@
 .bed-tile:hover { transform: translateY(-2px); }
 
 .bed-tile .bed-number { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
-.bed-tile .bed-status { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.bed-tile .bed-status { font-size: 10px; font-weight: 600; }
 
-.bed-tile.available { background: var(--color-success-light); border-color: #bbf7d0; color: #15803d; }
-.bed-tile.occupied { background: var(--color-danger-light); border-color: #fecaca; color: #b91c1c; }
-.bed-tile.maintenance { background: var(--color-warning-light); border-color: #fde68a; color: #b45309; }
-.bed-tile.reserved { background: var(--color-info-light); border-color: #bae6fd; color: #0e7490; }
+.bed-tile.available { background: var(--color-surface); border-color: var(--color-bed-free-outline); color: var(--color-primary-dark); }
+.bed-tile.occupied { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.bed-tile.maintenance { background: var(--color-accent-amber); border-color: var(--color-accent-amber); color: #4A3005; }
+.bed-tile.reserved { background: var(--color-info); border-color: var(--color-info); color: #fff; }

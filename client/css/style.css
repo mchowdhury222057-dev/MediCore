@@ -1,35 +1,77 @@
 /* ─── MediCore Design System ──────────────────────────────── */
 
-:root {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #eff6ff;
-  --color-secondary-light: #dbeafe;
-  --color-navy: #0f172a;
-  --color-text: #1e293b;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
+}
 
-  --color-success: #16a34a;
-  --color-success-light: #dcfce7;
-  --color-warning: #d97706;
-  --color-warning-light: #fef3c7;
-  --color-danger: #dc2626;
-  --color-danger-light: #fee2e2;
-  --color-info: #0891b2;
-  --color-info-light: #e0f2fe;
+:root {
+  /* Brand: surgical-scrub green */
+  --color-primary: #1C6B5E;
+  --color-primary-dark: #12574C;
+  --color-primary-light: #E3F0EC;
+  --color-secondary-light: #EEF2F1;
+
+  /* Surfaces and text */
+  --color-bg: #F7F9F8;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F3F8F6;
+  --color-border: #DCE6E2;
+  --color-border-strong: #C5D4CF;
+  --color-text: #16242B;
+  --color-text-muted: #5E7077;
+  --color-navy: #16242B; /* legacy alias of --color-text */
+
+  /* Status */
+  --color-success: #12574C;
+  --color-success-light: #E3F0EC;
+  --color-warning: #8A5A0B;
+  --color-warning-light: #FBEFD6;
+  --color-accent-amber: #E8B04B;
+  --color-danger: #A3322A;
+  --color-danger-dark: #85271F;
+  --color-danger-light: #FBE3E1;
+  --color-info: #1F5F8B;
+  --color-info-light: #E2EEF7;
+  --color-neutral: #5E7077;
+  --color-neutral-light: #EEF2F1;
+  --color-bed-free-outline: #A9C7BF;
+
+  --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
 
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
-  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08);
-  --shadow-lg: 0 12px 32px -8px rgb(15 23 42 / 0.15);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 12px -2px rgb(22 36 43 / 0.08);
+  --shadow-lg: 0 16px 40px -12px rgb(22 36 43 / 0.22);
 
-  --sidebar-width: 260px;
+  --sidebar-width: 248px;
   --header-height: 64px;
 
   color-scheme: light;
@@ -46,24 +88,32 @@ body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   background: var(--color-bg);
   color: var(--color-text);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--color-navy);
+  color: var(--color-text);
   margin: 0 0 8px 0;
   font-weight: 600;
 }
 
-h1 { font-size: 26px; }
-h2 { font-size: 21px; }
-h3 { font-size: 17px; }
+h1 { font-size: 24px; letter-spacing: -0.01em; }
+h2 { font-size: 20px; }
+h3 { font-size: 15px; }
 
 p { margin: 0 0 8px 0; }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.num, .cell-primary { font-variant-numeric: tabular-nums; }
 
 a {
   color: var(--color-primary);
@@ -143,10 +193,10 @@ img { max-width: 100%; }
 .btn-secondary:hover:not(:disabled) { background: var(--color-bg); }
 
 .btn-success { background: var(--color-success); color: #fff; }
-.btn-success:hover:not(:disabled) { background: #15803d; }
+.btn-success:hover:not(:disabled) { background: var(--color-primary-dark); }
 
 .btn-danger { background: var(--color-danger); color: #fff; }
-.btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.btn-danger:hover:not(:disabled) { background: var(--color-danger-dark); }
 
 .btn-outline-danger {
   background: transparent;
@@ -196,16 +246,14 @@ img { max-width: 100%; }
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .badge-success { background: var(--color-success-light); color: var(--color-success); }
 .badge-warning { background: var(--color-warning-light); color: var(--color-warning); }
 .badge-danger { background: var(--color-danger-light); color: var(--color-danger); }
 .badge-info { background: var(--color-info-light); color: var(--color-info); }
-.badge-neutral { background: var(--color-secondary-light); color: var(--color-primary-dark); }
-.badge-muted { background: #f1f5f9; color: var(--color-text-muted); }
+.badge-neutral { background: var(--color-neutral-light); color: var(--color-neutral); }
+.badge-muted { background: var(--color-neutral-light); color: var(--color-text-muted); }
 
 /* ─── Utility ──────────────────────────────────────────────── */
 
@@ -309,9 +357,9 @@ img { max-width: 100%; }
   animation: toast-in 0.2s ease;
 }
 
-.toast.success { background: #15803d; }
-.toast.error { background: #b91c1c; }
-.toast.warning { background: #b45309; }
+.toast.success { background: var(--color-primary-dark); }
+.toast.error { background: var(--color-danger); }
+.toast.warning { background: var(--color-warning); }
 
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(-8px); }

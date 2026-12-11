@@ -14,10 +14,8 @@ table.data-table thead th {
   padding: 10px 14px;
   background: var(--color-bg);
   color: var(--color-text-muted);
-  font-weight: 700;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  font-size: 13px;
   border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }
