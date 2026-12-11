@@ -11,6 +11,7 @@
     "db:seed": "npm run db:seed --prefix server",
     "db:studio": "npm run db:studio --prefix server",
     "db:generate": "npm run db:generate --prefix server",
-    "install:server": "npm install --prefix server"
+    "install:server": "npm install --prefix server",
+    "test:client": "node --test \"client/tests/**/*.test.js\""
   }
 }
