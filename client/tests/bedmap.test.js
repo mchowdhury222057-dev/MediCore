@@ -69,3 +69,14 @@ test('daySummary treats missing numbers as zero', () => {
   assert.equal(daySummary({}, { occupied: 0, total: 0, percent: 0 }), '0 appointments today.');
   assert.equal(daySummary(null, null), '0 appointments today.');
 });
+
+test('sortBeds orders beds by number without mutating the input', () => {
+  const beds = [{ bedNumber: '03' }, { bedNumber: '10' }, { bedNumber: '01' }, { bedNumber: '2' }];
+  assert.deepEqual(require('../js/bedmap.js').sortBeds(beds).map((b) => b.bedNumber), ['01', '2', '03', '10']);
+  assert.equal(beds[0].bedNumber, '03');
+});
+
+test('renderBedMap lists beds in number order', () => {
+  const html = renderBedMap([{ name: 'ICU', beds: [{ bedNumber: '03', status: 'OCCUPIED' }, { bedNumber: '01', status: 'AVAILABLE' }] }]);
+  assert.ok(html.indexOf('Bed 01,') < html.indexOf('Bed 03,'));
+});

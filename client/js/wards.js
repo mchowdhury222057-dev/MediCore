@@ -1,4 +1,4 @@
-const user = initLayout({ activeKey: 'wards', pageTitle: 'Wards & Beds' });
+const user = initLayout({ activeKey: 'wards', pageTitle: 'Wards & beds' });
 const canManageWards = user && user.role === 'SUPER_ADMIN';
 const canAdmit = user && (user.role === 'ADMIN' || user.role === 'DOCTOR');
 let wards = [];
@@ -37,34 +37,40 @@ async function loadAll() {
 }
 
 function renderWards() {
+  document.getElementById('bed-legend').innerHTML = renderBedLegend();
   const container = document.getElementById('wards-container');
   if (wards.length === 0) {
     container.innerHTML = `<div class="card"><div class="empty-state"><div class="icon">${icon('bed', { size: 26 })}</div>No wards configured yet.</div></div>`;
     return;
   }
   container.innerHTML = wards.map((ward) => {
-    const occupied = ward.beds.filter((b) => b.status === 'OCCUPIED').length;
+    const { occupied } = summarizeBeds([ward]);
     return `
       <div class="card ward-block">
         <div class="ward-block-title">
           <div>
             <h3 style="margin-bottom:2px;">${escapeHtml(ward.name)}</h3>
-            <div class="text-sm text-muted">${ward.wardType} &middot; Floor ${ward.floor || '-'} &middot; ${occupied}/${ward.beds.length} occupied</div>
+            <div class="ward-meta"><strong class="num">${occupied} of ${ward.beds.length}</strong> beds occupied<span>${escapeHtml(sentenceCase(ward.wardType))}</span><span>Floor ${escapeHtml(ward.floor || '-')}</span></div>
           </div>
           ${canManageWards ? `
             <div class="row-actions">
-              <button class="btn btn-sm btn-secondary" data-edit-ward="${ward.id}">Edit Ward</button>
-              <button class="btn btn-sm btn-outline-danger" data-delete-ward="${ward.id}">Delete</button>
-              <button class="btn btn-sm btn-secondary" data-add-bed="${ward.id}">+ Add Bed</button>
+              <button class="btn btn-sm btn-secondary" data-add-bed="${ward.id}">${icon('plus', { size: 16 })} Add bed</button>
+              <button class="btn btn-sm btn-secondary" data-edit-ward="${ward.id}">${icon('edit', { size: 16 })} Edit ward</button>
+              <button class="btn btn-sm btn-outline-danger" data-delete-ward="${ward.id}">${icon('trash', { size: 16 })} Delete</button>
             </div>` : ''}
         </div>
         <div class="bed-grid">
-          ${ward.beds.map((bed) => `
-            <div class="bed-tile ${bed.status.toLowerCase()}" data-bed="${bed.id}">
-              <div class="bed-number">Bed ${bed.bedNumber}</div>
-              <div class="bed-status">${bed.status}</div>
-            </div>
-          `).join('')}
+          ${ward.beds.length ? sortBeds(ward.beds).map((bed) => {
+            const admission = admissionsByBed[bed.id];
+            const who = bed.status === 'OCCUPIED' && admission
+              ? `${escapeHtml(admission.patient.firstName)} ${escapeHtml((admission.patient.lastName || '').charAt(0))}.`
+              : BED_STATUS_LABEL[bed.status] || escapeHtml(sentenceCase(bed.status));
+            return `
+            <button type="button" class="bed-tile ${bed.status.toLowerCase()}" data-bed="${bed.id}" aria-label="Bed ${escapeHtml(bed.bedNumber)}, ${BED_STATUS_LABEL[bed.status] || ''}">
+              <span class="bed-number">Bed ${escapeHtml(bed.bedNumber)}</span>
+              <span class="bed-status">${who}</span>
+            </button>`;
+          }).join('') : '<p class="text-muted text-sm">No beds in this ward yet.</p>'}
         </div>
       </div>
     `;
@@ -115,7 +121,7 @@ function openOccupiedBedModal(bed, ward) {
   ` : `<p class="text-muted">Occupancy details unavailable.</p>`;
 
   const overlay = openModal({
-    title: `${ward.name} - Bed ${bed.bedNumber}`,
+    title: `${escapeHtml(ward.name)}, bed ${escapeHtml(bed.bedNumber)}`,
     bodyHtml: body,
     footerHtml: canAdmit && admission ? `
       <button class="btn btn-secondary" id="close-btn">Close</button>

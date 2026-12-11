@@ -47,3 +47,8 @@ test('formatCurrency shows taka with two decimals', () => {
   assert.equal(components.formatCurrency(1234.5), '৳ 1,234.50');
   assert.equal(components.formatCurrency(null), '৳ 0.00');
 });
+
+test('sentenceCase keeps known acronyms', () => {
+  assert.equal(components.sentenceCase('ICU'), 'ICU');
+  assert.equal(components.sentenceCase('SEMI_PRIVATE'), 'Semi private');
+});

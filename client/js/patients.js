@@ -49,23 +49,35 @@ async function loadPatients() {
 function renderTable(patients) {
   const tbody = document.getElementById('patients-tbody');
   if (patients.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">${icon('patient', { size: 26 })}</div>No patients found.</div></td></tr>`;
+    const filtered = Boolean(state.search || state.gender);
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">${icon('patient', { size: 26 })}</div>
+      <div>${filtered ? 'No patients match this search.' : 'No patients registered yet.'}</div>
+      ${filtered ? '<button type="button" class="btn btn-secondary btn-sm" id="clear-search-btn">Clear search</button>' : ''}
+    </div></td></tr>`;
+    document.getElementById('clear-search-btn')?.addEventListener('click', () => {
+      state.search = '';
+      state.gender = '';
+      state.page = 1;
+      document.getElementById('search-input').value = '';
+      document.getElementById('gender-filter').value = '';
+      loadPatients();
+    });
     return;
   }
   tbody.innerHTML = patients.map((p) => `
     <tr>
-      <td class="cell-primary">${p.patientCode}</td>
-      <td>${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}</td>
-      <td>${p.gender}</td>
-      <td>${calculateAge(p.dateOfBirth)}</td>
-      <td>${(p.bloodGroup || '-').replace('_POS', '+').replace('_NEG', '-')}</td>
-      <td>${p.phone || '-'}</td>
+      <td class="cell-primary">${escapeHtml(p.patientCode)}</td>
+      <td>${personCell(`${p.firstName} ${p.lastName}`)}</td>
+      <td>${escapeHtml(sentenceCase(p.gender))}</td>
+      <td class="num">${calculateAge(p.dateOfBirth)}</td>
+      <td>${escapeHtml((p.bloodGroup || '-').replace('_POS', '+').replace('_NEG', '-'))}</td>
+      <td class="num">${escapeHtml(p.phone || '-')}</td>
       <td class="cell-muted">${formatDate(p.createdAt)}</td>
       <td>
         <div class="row-actions">
-          <button class="btn btn-sm btn-secondary" onclick="location.href='patient-details.html?id=${p.id}'">View</button>
-          ${canWrite ? `<button class="btn btn-sm btn-secondary" data-edit="${p.id}">Edit</button>` : ''}
-          ${canWrite ? `<button class="btn btn-sm btn-outline-danger" data-delete="${p.id}">Delete</button>` : ''}
+          <a class="btn btn-sm btn-secondary" href="patient-details.html?id=${encodeURIComponent(p.id)}">${icon('eye', { size: 16 })} View</a>
+          ${canWrite ? `<button class="btn btn-sm btn-secondary btn-icon" data-edit="${p.id}" title="Edit patient" aria-label="Edit ${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}">${icon('edit', { size: 16 })}</button>` : ''}
+          ${canWrite ? `<button class="btn btn-sm btn-outline-danger btn-icon" data-delete="${p.id}" title="Delete patient" aria-label="Delete ${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}">${icon('trash', { size: 16 })}</button>` : ''}
         </div>
       </td>
     </tr>
@@ -101,7 +113,7 @@ function openPatientModal(patient) {
   const dob = patient?.dateOfBirth ? patient.dateOfBirth.slice(0, 10) : '';
 
   const overlay = openModal({
-    title: isEdit ? 'Edit Patient' : 'Register New Patient',
+    title: isEdit ? 'Edit patient' : 'Register a new patient',
     size: 'modal-lg',
     bodyHtml: `
       <form id="patient-form" novalidate>

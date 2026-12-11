@@ -19,21 +19,16 @@
       <div class="page-content">
         <div class="page-header">
           <div>
-            <h1>Wards &amp; Beds</h1>
-            <div class="subtitle">Visual bed occupancy across all wards. Click a bed to take action.</div>
+            <h1>Wards &amp; beds</h1>
+            <div class="subtitle">Every bed on every ward. Select a bed to admit, discharge or change its status.</div>
           </div>
           <div class="flex gap-8">
-            <a href="beds.html" class="btn btn-secondary">Table View</a>
-            <button class="btn btn-primary" id="add-ward-btn" hidden>+ Add Ward</button>
+            <a href="beds.html" class="btn btn-secondary">Table view</a>
+            <button class="btn btn-primary" id="add-ward-btn" hidden><span data-icon="plus" data-icon-size="16"></span> Add ward</button>
           </div>
         </div>
 
-        <div class="flex gap-16" style="margin-bottom:16px;flex-wrap:wrap;">
-          <div class="flex items-center gap-8 text-sm"><span class="bed-tile available" style="width:16px;height:16px;padding:0;"></span> Available</div>
-          <div class="flex items-center gap-8 text-sm"><span class="bed-tile occupied" style="width:16px;height:16px;padding:0;"></span> Occupied</div>
-          <div class="flex items-center gap-8 text-sm"><span class="bed-tile maintenance" style="width:16px;height:16px;padding:0;"></span> Maintenance</div>
-          <div class="flex items-center gap-8 text-sm"><span class="bed-tile reserved" style="width:16px;height:16px;padding:0;"></span> Reserved</div>
-        </div>
+        <div id="bed-legend" class="wards-legend"></div>
 
         <div id="wards-container">
           <div class="loading-row"><div class="spinner"></div> Loading wards...</div>
@@ -47,6 +42,7 @@
   <script src="../js/auth.js"></script>
   <script src="../js/icons.js"></script>
   <script src="../js/components.js"></script>
+  <script src="../js/bedmap.js"></script>
   <script src="../js/wards.js"></script>
 </body>
 </html>

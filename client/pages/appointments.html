@@ -11,12 +11,16 @@
   <link rel="stylesheet" href="../css/modal.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
-    .view-toggle { display:flex; gap:4px; background:var(--color-bg); border-radius:var(--radius-sm); padding:3px; }
-    .view-toggle button { border:none; background:none; padding:6px 12px; font-size:12px; font-weight:600; border-radius:6px; cursor:pointer; color:var(--color-text-muted); }
-    .view-toggle button.active { background:#fff; color:var(--color-primary); box-shadow:var(--shadow-sm); }
-    .day-slot { display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--color-border); }
-    .day-slot:last-child { border-bottom:none; }
-    .day-slot .slot-time { width:64px; font-weight:700; color:var(--color-navy); font-size:13px; flex-shrink:0; }
+    .view-toggle { display:flex; gap:2px; background:var(--color-neutral-light); border-radius:var(--radius-sm); padding:3px; }
+    .view-toggle button { border:none; background:none; padding:6px 14px; font:inherit; font-size:13px; font-weight:600; border-radius:5px; cursor:pointer; color:var(--color-text-muted); }
+    .view-toggle button.active { background:var(--color-surface); color:var(--color-primary-dark); box-shadow:0 1px 2px rgb(22 36 43 / 0.08); }
+    .day-slot { display:flex; gap:16px; padding:12px 14px; margin-bottom:8px; border:1px solid var(--color-border); border-left:4px solid var(--color-border-strong); border-radius:var(--radius-sm); }
+    .day-slot.slot-scheduled { border-left-color:var(--color-info); }
+    .day-slot.slot-confirmed { border-left-color:var(--color-primary); }
+    .day-slot.slot-completed { border-left-color:#8A9A9F; }
+    .day-slot.slot-cancelled { border-left-color:var(--color-danger); }
+    .day-slot.slot-no_show { border-left-color:var(--color-accent-amber); }
+    .day-slot .slot-time { width:64px; font-weight:600; color:var(--color-text); font-size:15px; flex-shrink:0; }
   </style>
 </head>
 <body>
@@ -28,36 +32,36 @@
         <div class="page-header">
           <div>
             <h1>Appointments</h1>
-            <div class="subtitle">Schedule and manage patient appointments.</div>
+            <div class="subtitle">Book visits and keep each one up to date as the day goes on.</div>
           </div>
-          <button class="btn btn-primary" id="add-appt-btn" hidden>+ Book Appointment</button>
+          <button class="btn btn-primary" id="add-appt-btn" hidden><span data-icon="plus" data-icon-size="16"></span> Book appointment</button>
         </div>
 
         <div class="card">
           <div class="toolbar">
             <div class="toolbar-filters">
-              <input type="date" id="date-filter" style="width:auto;" />
-              <select id="doctor-filter" style="width:auto;"><option value="">All Doctors</option></select>
+              <input type="date" id="date-filter" style="width:auto;" aria-label="Filter by date" />
+              <select id="doctor-filter" style="width:auto;"><option value="">All doctors</option></select>
               <select id="status-filter" style="width:auto;">
-                <option value="">All Statuses</option>
+                <option value="">All statuses</option>
                 <option value="SCHEDULED">Scheduled</option>
                 <option value="CONFIRMED">Confirmed</option>
                 <option value="COMPLETED">Completed</option>
                 <option value="CANCELLED">Cancelled</option>
-                <option value="NO_SHOW">No Show</option>
+                <option value="NO_SHOW">No show</option>
               </select>
             </div>
             <div class="view-toggle">
-              <button class="active" data-view="table">Table</button>
-              <button data-view="day">Day View</button>
+              <button class="active" data-view="table" aria-pressed="true">Table</button>
+              <button data-view="day" aria-pressed="false">Day view</button>
             </div>
           </div>
 
           <div id="table-view">
             <div class="table-wrapper">
               <table class="data-table">
-                <thead><tr><th>Code</th><th>Patient</th><th>Doctor</th><th>Department</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
-                <tbody id="appt-tbody"><tr><td colspan="8"><div class="loading-row"><div class="spinner"></div> Loading appointments...</div></td></tr></tbody>
+                <thead><tr><th>When</th><th>Patient</th><th>Doctor</th><th>Department</th><th>Code</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="appt-tbody"><tr><td colspan="7"><div class="loading-row"><div class="spinner"></div> Loading appointments...</div></td></tr></tbody>
               </table>
             </div>
             <div id="pagination-container"></div>

@@ -387,32 +387,47 @@
 .bedmap-legend > span { display: inline-flex; align-items: center; gap: 7px; }
 .bedmap-legend .bedmap-bed { width: 12px; height: 15px; border-radius: 3px; }
 
-/* ─── Bed visual grid ──────────────────────────────────────── */
+/* ─── Bed visual grid (wards page) ────────────────────────── */
 
-.ward-block { margin-bottom: 22px; }
-.ward-block-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.wards-legend { margin-bottom: 16px; }
+.wards-legend .bedmap-legend { margin: 0; padding: 0; border: 0; }
+
+.ward-block { margin-bottom: 18px; }
+.ward-block-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.ward-meta { font-size: 14px; color: var(--color-text-muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ward-meta strong { color: var(--color-text); font-weight: 600; margin-right: -12px; }
 
 .bed-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
   gap: 10px;
 }
 
 .bed-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
   border-radius: var(--radius-md);
-  padding: 12px 10px;
-  text-align: center;
+  padding: 12px 12px 11px;
+  text-align: left;
   border: 1px solid var(--color-border);
+  font: inherit;
   cursor: pointer;
-  transition: transform 0.1s ease;
+  transition: box-shadow 0.12s ease;
 }
 
-.bed-tile:hover { transform: translateY(-2px); }
+.bed-tile:hover { box-shadow: 0 0 0 3px var(--color-primary-light); }
 
-.bed-tile .bed-number { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
-.bed-tile .bed-status { font-size: 10px; font-weight: 600; }
+.bed-tile .bed-number { font-weight: 600; font-size: 14px; }
+.bed-tile .bed-status { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: 0.9; }
 
 .bed-tile.available { background: var(--color-surface); border-color: var(--color-bed-free-outline); color: var(--color-primary-dark); }
 .bed-tile.occupied { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .bed-tile.maintenance { background: var(--color-accent-amber); border-color: var(--color-accent-amber); color: #4A3005; }
 .bed-tile.reserved { background: var(--color-info); border-color: var(--color-info); color: #fff; }
+
+/* Bed status in tables */
+.bed-state { display: inline-flex; align-items: center; gap: 8px; }
+.bed-state .bedmap-bed { width: 12px; height: 15px; border-radius: 3px; }

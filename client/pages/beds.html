@@ -20,17 +20,17 @@
         <div class="page-header">
           <div>
             <h1>Beds</h1>
-            <div class="subtitle">All beds across wards.</div>
+            <div class="subtitle">All beds across wards, as a list.</div>
           </div>
-          <a href="wards.html" class="btn btn-secondary">Visual Ward View</a>
+          <a href="wards.html" class="btn btn-secondary">Ward view</a>
         </div>
         <div class="card">
           <div class="toolbar">
             <div class="toolbar-filters">
-              <select id="ward-filter" style="width:auto;"><option value="">All Wards</option></select>
+              <select id="ward-filter" style="width:auto;"><option value="">All wards</option></select>
               <select id="status-filter" style="width:auto;">
-                <option value="">All Statuses</option>
-                <option value="AVAILABLE">Available</option>
+                <option value="">All statuses</option>
+                <option value="AVAILABLE">Free</option>
                 <option value="OCCUPIED">Occupied</option>
                 <option value="MAINTENANCE">Maintenance</option>
                 <option value="RESERVED">Reserved</option>
@@ -39,7 +39,7 @@
           </div>
           <div class="table-wrapper">
             <table class="data-table">
-              <thead><tr><th>Bed Number</th><th>Ward</th><th>Ward Type</th><th>Status</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Bed</th><th>Ward</th><th>Ward type</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody id="beds-tbody"><tr><td colspan="5"><div class="loading-row"><div class="spinner"></div> Loading beds...</div></td></tr></tbody>
             </table>
           </div>
@@ -53,6 +53,7 @@
   <script src="../js/auth.js"></script>
   <script src="../js/icons.js"></script>
   <script src="../js/components.js"></script>
+  <script src="../js/bedmap.js"></script>
   <script src="../js/beds.js"></script>
 </body>
 </html>

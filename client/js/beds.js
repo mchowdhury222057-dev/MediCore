@@ -29,11 +29,11 @@ async function load() {
     }
     tbody.innerHTML = res.data.map((b) => `
       <tr>
-        <td class="cell-primary">Bed ${b.bedNumber}</td>
+        <td class="cell-primary">Bed ${escapeHtml(b.bedNumber)}</td>
         <td>${escapeHtml(b.ward.name)}</td>
-        <td>${b.ward.wardType}</td>
-        <td>${statusBadge(b.status)}</td>
-        <td>${canManage && b.status !== 'OCCUPIED' ? `<button class="btn btn-sm btn-secondary" data-toggle="${b.id}:${b.status}">${b.status === 'AVAILABLE' ? 'Mark Maintenance' : 'Mark Available'}</button>` : '<span class="text-muted text-sm">-</span>'}</td>
+        <td>${escapeHtml(sentenceCase(b.ward.wardType))}</td>
+        <td><span class="bed-state"><span class="bedmap-bed ${b.status.toLowerCase()}" aria-hidden="true"></span>${BED_STATUS_LABEL[b.status] || escapeHtml(sentenceCase(b.status))}</span></td>
+        <td>${canManage && b.status !== 'OCCUPIED' ? `<button class="btn btn-sm btn-secondary" data-toggle="${b.id}:${b.status}">${b.status === 'AVAILABLE' ? 'Mark as maintenance' : 'Mark as free'}</button>` : '<span class="text-muted text-sm">-</span>'}</td>
       </tr>
     `).join('');
     tbody.querySelectorAll('[data-toggle]').forEach((btn) => btn.addEventListener('click', () => toggleStatus(btn.dataset.toggle)));

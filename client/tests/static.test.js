@@ -127,6 +127,22 @@ test('no emoji in client', () => {
   assert.deepEqual(offenders, []);
 });
 
+test('wards and beds pages load bedmap.js after components.js', () => {
+  for (const page of ['wards.html', 'beds.html']) {
+    const html = fs.readFileSync(path.join(CLIENT, 'pages', page), 'utf8');
+    const i = html.indexOf('js/bedmap.js');
+    assert.ok(i > html.indexOf('js/components.js'), `${page} must load bedmap.js after components.js`);
+  }
+});
+
+test('demo pages use sentence-case bed statuses', () => {
+  for (const file of ['wards.js', 'beds.js']) {
+    const js = fs.readFileSync(path.join(CLIENT, 'js', file), 'utf8');
+    assert.ok(js.includes('BED_STATUS_LABEL'), `${file} should label beds with BED_STATUS_LABEL`);
+    assert.ok(!/\$\{bed\.status\}<|\$\{b\.status\}</.test(js), `${file} renders a raw status enum`);
+  }
+});
+
 test('dashboard loads local Chart.js', () => {
   const html = fs.readFileSync(path.join(CLIENT, 'pages/dashboard.html'), 'utf8');
   assert.ok(html.includes('src="../assets/vendor/chart.umd.min.js"'));

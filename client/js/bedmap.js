@@ -12,6 +12,11 @@ function summarizeBeds(wards) {
   return { occupied, total, percent: total ? Math.round((occupied / total) * 100) : 0 };
 }
 
+/** Beds in natural number order ("2" before "10"); returns a new array. */
+function sortBeds(beds) {
+  return [...(beds || [])].sort((a, b) => String(a.bedNumber).localeCompare(String(b.bedNumber), undefined, { numeric: true }));
+}
+
 function bedStatusClass(status) {
   return BED_STATUS_LABEL[status] ? status.toLowerCase() : 'unknown';
 }
@@ -27,7 +32,7 @@ function renderBedMap(wards) {
     return `<div class="empty-state"><div class="icon">${icon('bed', { size: 26 })}</div>No wards set up yet.</div>`;
   }
   const rows = wards.map((ward) => {
-    const beds = ward.beds || [];
+    const beds = sortBeds(ward.beds);
     const { occupied, total } = summarizeBeds([ward]);
     const bedsHtml = beds.length
       ? beds.map((b) => {
@@ -60,5 +65,5 @@ function daySummary(stats, beds) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { BED_STATUS_LABEL, summarizeBeds, renderBedMap, renderBedLegend, greetingFor, daySummary };
+  module.exports = { BED_STATUS_LABEL, sortBeds, summarizeBeds, renderBedMap, renderBedLegend, greetingFor, daySummary };
 }

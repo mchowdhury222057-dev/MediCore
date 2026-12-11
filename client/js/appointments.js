@@ -18,7 +18,10 @@ if (user) {
   document.querySelectorAll('.view-toggle button').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.view = btn.dataset.view;
-      document.querySelectorAll('.view-toggle button').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.view-toggle button').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       document.getElementById('table-view').hidden = state.view !== 'table';
       document.getElementById('day-view').hidden = state.view !== 'day';
       load();
@@ -41,6 +44,17 @@ if (user) {
   load();
 }
 
+function clearFilters() {
+  state.date = '';
+  state.doctorId = '';
+  state.status = '';
+  state.page = 1;
+  document.getElementById('date-filter').value = '';
+  document.getElementById('doctor-filter').value = '';
+  document.getElementById('status-filter').value = '';
+  load();
+}
+
 async function load() {
   if (state.view === 'table') await loadTable();
   else await loadDayView();
@@ -48,20 +62,27 @@ async function load() {
 
 async function loadTable() {
   const tbody = document.getElementById('appt-tbody');
-  tbody.innerHTML = `<tr><td colspan="8"><div class="loading-row"><div class="spinner"></div> Loading appointments...</div></td></tr>`;
+  tbody.innerHTML = `<tr><td colspan="7"><div class="loading-row"><div class="spinner"></div> Loading appointments...</div></td></tr>`;
   try {
     const res = await Api.get('/appointments', { date: state.date, doctorId: state.doctorId, status: state.status, page: state.page, limit: 10 });
     if (res.data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">${icon('calendar', { size: 26 })}</div>No appointments found.</div></td></tr>`;
+      const filtered = Boolean(state.date || state.doctorId || state.status);
+      const message = state.date && !state.doctorId && !state.status
+        ? `No appointments on ${formatDate(state.date)}.`
+        : filtered ? 'No appointments match these filters.' : 'No appointments booked yet.';
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">${icon('calendar', { size: 26 })}</div>
+        <div>${message}</div>
+        ${filtered ? '<button type="button" class="btn btn-secondary btn-sm" id="clear-filters-btn">Clear filters</button>' : ''}
+      </div></td></tr>`;
+      document.getElementById('clear-filters-btn')?.addEventListener('click', clearFilters);
     } else {
       tbody.innerHTML = res.data.map((a) => `
         <tr>
-          <td class="cell-primary">${a.appointmentCode}</td>
-          <td>${escapeHtml(a.patient.firstName)} ${escapeHtml(a.patient.lastName)}</td>
+          <td><span class="appt-when"><strong>${formatDate(a.appointmentDate)}</strong><span class="num">${escapeHtml(a.appointmentTime)}</span></span></td>
+          <td>${personCell(`${a.patient.firstName} ${a.patient.lastName}`)}</td>
           <td>Dr. ${escapeHtml(a.doctor.firstName)} ${escapeHtml(a.doctor.lastName)}</td>
           <td>${escapeHtml(a.department.name)}</td>
-          <td>${formatDate(a.appointmentDate)}</td>
-          <td>${a.appointmentTime}</td>
+          <td class="cell-muted">${escapeHtml(a.appointmentCode)}</td>
           <td>${statusBadge(a.status)}</td>
           <td>${canWrite ? renderStatusActions(a) : ''}</td>
         </tr>
@@ -70,7 +91,7 @@ async function loadTable() {
     }
     renderPagination(document.getElementById('pagination-container'), res.meta, (page) => { state.page = page; loadTable(); });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">Unable to load appointments.</div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">Unable to load appointments.</div></td></tr>`;
     showApiError(err, 'Unable to load appointments.');
   }
 }
@@ -82,20 +103,20 @@ async function loadDayView() {
   try {
     const res = await Api.get('/appointments', { date, doctorId: state.doctorId, status: state.status, limit: 100 });
     if (res.data.length === 0) {
-      container.innerHTML = `<div class="empty-state"><div class="icon">${icon('calendar', { size: 26 })}</div>No appointments for ${formatDate(date)}.</div>`;
+      container.innerHTML = `<div class="empty-state"><div class="icon">${icon('calendar', { size: 26 })}</div>No appointments on ${formatDate(date)}.</div>`;
       return;
     }
     const sorted = [...res.data].sort((a, b) => a.appointmentTime.localeCompare(b.appointmentTime));
     container.innerHTML = sorted.map((a) => `
-      <div class="day-slot">
-        <div class="slot-time">${a.appointmentTime}</div>
+      <div class="day-slot slot-${a.status.toLowerCase()}">
+        <div class="slot-time num">${escapeHtml(a.appointmentTime)}</div>
         <div style="flex:1;">
           <div class="flex justify-between items-center">
             <strong>${escapeHtml(a.patient.firstName)} ${escapeHtml(a.patient.lastName)}</strong>
             ${statusBadge(a.status)}
           </div>
-          <div class="text-sm text-muted">Dr. ${escapeHtml(a.doctor.firstName)} ${escapeHtml(a.doctor.lastName)} &middot; ${escapeHtml(a.department.name)}</div>
-          <div class="text-sm text-muted">${a.reason || 'No reason specified'}</div>
+          <div class="text-sm text-muted">Dr. ${escapeHtml(a.doctor.firstName)} ${escapeHtml(a.doctor.lastName)}, ${escapeHtml(a.department.name)}</div>
+          <div class="text-sm text-muted">${escapeHtml(a.reason || 'No reason given')}</div>
         </div>
         ${canWrite ? `<div class="row-actions">${renderStatusActions(a)}</div>` : ''}
       </div>
@@ -123,12 +144,12 @@ function wireStatusActions() {
     btn.addEventListener('click', async () => {
       const [id, status] = btn.dataset.status.split(':');
       if (status === 'CANCELLED') {
-        const confirmed = await confirmDialog({ message: 'Cancel this appointment? The patient and doctor will be notified.' });
+        const confirmed = await confirmDialog({ title: 'Cancel this appointment?', message: 'The patient and doctor will be notified.', confirmLabel: 'Cancel appointment' });
         if (!confirmed) return;
       }
       try {
         await Api.patch(`/appointments/${id}/status`, { status });
-        showToast(`Appointment marked as ${status.toLowerCase().replace('_', ' ')}.`, 'success');
+        showToast(`Appointment marked as ${sentenceCase(status).toLowerCase()}.`, 'success');
         load();
       } catch (err) {
         showApiError(err, 'Unable to update appointment status.');
@@ -143,7 +164,7 @@ function openApptModal() {
   const deptOptions = departments.map((d) => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
 
   const overlay = openModal({
-    title: 'Book Appointment',
+    title: 'Book an appointment',
     size: 'modal-lg',
     bodyHtml: `
       <form id="appt-form" novalidate>

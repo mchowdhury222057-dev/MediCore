@@ -326,9 +326,17 @@ const STATUS_BADGE_MAP = {
   PENDING: 'warning', PARTIAL: 'info', PAID: 'success',
 };
 
+/** Name cell with an initials avatar. Escapes the name. */
+function personCell(name) {
+  return `<span class="cell-person"><span class="avatar-sm" aria-hidden="true">${escapeHtml(initials(name))}</span><span class="person-name">${escapeHtml(name)}</span></span>`;
+}
+
 /** Turns an enum value like SEMI_PRIVATE into "Semi private". */
+const KEEP_UPPERCASE = new Set(['ICU', 'CCU', 'OPD', 'ECG', 'CBC']);
+
 function sentenceCase(value) {
   if (value === null || value === undefined) return '';
+  if (KEEP_UPPERCASE.has(String(value))) return String(value);
   const text = String(value).replace(/_/g, ' ').toLowerCase();
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -377,4 +385,4 @@ function renderPagination(container, meta, onPageChange) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml, sentenceCase, formatCurrency };
+if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml, sentenceCase, formatCurrency, personCell };
