@@ -1,106 +1,96 @@
 .auth-page {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-bg) 60%);
+  background: var(--color-bg);
 }
 
+/* ─── Brand panel ─────────────────────────────────────────── */
+
 .auth-brand-panel {
-  flex: 1.1;
-  background: linear-gradient(160deg, var(--color-primary) 0%, #1e3a8a 100%);
+  flex: 1.05;
+  background: var(--color-primary);
   color: #fff;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 60px 64px;
-  position: relative;
-  overflow: hidden;
-}
-
-.auth-brand-panel::before {
-  content: '';
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  top: -120px;
-  right: -120px;
-}
-
-.auth-brand-panel::after {
-  content: '';
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  bottom: -80px;
-  left: -80px;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 44px 64px;
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 32px;
-  position: relative;
-  z-index: 1;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .brand-logo .logo-mark {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   background: #fff;
   color: var(--color-primary);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
 }
+
+.brand-copy { max-width: 480px; }
 
 .auth-brand-panel h1 {
   color: #fff;
-  font-size: 32px;
-  max-width: 420px;
-  position: relative;
-  z-index: 1;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
 }
 
 .auth-brand-panel .tagline {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
-  max-width: 380px;
-  position: relative;
-  z-index: 1;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 420px;
 }
 
 .brand-feature-list {
-  margin-top: 40px;
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  position: relative;
-  z-index: 1;
 }
 
-.brand-feature-list .feature {
+.brand-feature-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.9);
+  gap: 12px;
+  font-size: 15px;
+  color: rgb(255 255 255 / 0.92);
 }
 
-.brand-feature-list .feature .dot {
-  width: 8px;
-  height: 8px;
+.brand-feature-list .feature-icon {
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: #fff;
+  background: rgb(255 255 255 / 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
+
+/* A quiet strip of "beds", echoing the dashboard's bed map */
+.brand-beds { display: flex; gap: 6px; }
+.brand-beds span { width: 18px; height: 24px; border-radius: 4px; }
+.brand-beds .o { background: rgb(255 255 255 / 0.85); }
+.brand-beds .f { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5); }
+.brand-beds .m { background: var(--color-accent-amber); }
+.brand-beds .r { background: #8FB8D6; }
+
+/* ─── Form panel ──────────────────────────────────────────── */
 
 .auth-form-panel {
   flex: 1;
@@ -112,62 +102,106 @@
 
 .auth-form-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
 }
 
 .auth-form-card .mobile-brand {
   display: none;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
-  color: var(--color-primary);
-  margin-bottom: 24px;
+  color: var(--color-text);
+  margin-bottom: 28px;
 }
 
-.auth-form-card h2 {
-  margin-bottom: 4px;
+.auth-form-card .mobile-brand .logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.auth-form-card h2 { font-size: 26px; margin-bottom: 4px; }
 
 .auth-form-card .form-subtitle {
   color: var(--color-text-muted);
-  margin-bottom: 28px;
-  font-size: 13px;
+  margin-bottom: 26px;
 }
+
+.btn-block { width: 100%; justify-content: center; padding: 11px 16px; font-size: 15px; }
 
 .auth-error {
   background: var(--color-danger-light);
   color: var(--color-danger);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 16px;
 }
 
+/* ─── Demo accounts ───────────────────────────────────────── */
+
 .demo-accounts {
-  margin-top: 24px;
-  padding: 14px;
-  background: var(--color-primary-light);
-  border-radius: var(--radius-md);
-  font-size: 12px;
-  color: var(--color-text-muted);
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
 }
 
-.demo-accounts strong {
-  color: var(--color-navy);
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
-}
+.demo-accounts h3 { font-size: 14px; margin-bottom: 2px; }
+.demo-accounts p { font-size: 13px; color: var(--color-text-muted); margin-bottom: 12px; }
 
 .demo-accounts code {
-  background: #fff;
-  padding: 1px 5px;
+  background: var(--color-surface);
+  padding: 1px 6px;
   border-radius: 4px;
   border: 1px solid var(--color-border);
+  font-size: 12px;
+}
+
+#demo-accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.demo-account {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.demo-account:hover { border-color: var(--color-primary); background: var(--color-surface-hover); }
+.demo-account.selected { border-color: var(--color-primary); background: var(--color-primary-light); }
+.demo-role { font-size: 14px; font-weight: 600; color: var(--color-text); }
+.demo-email { font-size: 12px; color: var(--color-text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .auth-brand-panel { padding: 40px 44px; }
+  .auth-brand-panel h1 { font-size: 34px; }
 }
 
 @media (max-width: 860px) {
   .auth-brand-panel { display: none; }
   .auth-form-card .mobile-brand { display: flex; }
+}
+
+@media (max-width: 420px) {
+  #demo-accounts { grid-template-columns: 1fr; }
 }

@@ -10,50 +10,54 @@
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body>
-  <div class="auth-page">
-    <div class="auth-brand-panel">
-      <div class="brand-logo"><span class="logo-mark" data-icon="logo"></span> MediCore</div>
-      <h1>Smarter Hospital Management, Better Patient Care.</h1>
-      <p class="tagline">One platform for patients, doctors, pharmacy, laboratory, billing and hospital operations.</p>
-      <div class="brand-feature-list">
-        <div class="feature"><span class="dot"></span> Role-based access for every hospital department</div>
-        <div class="feature"><span class="dot"></span> Real-time bed occupancy and pharmacy stock tracking</div>
-        <div class="feature"><span class="dot"></span> End-to-end patient workflow from registration to discharge</div>
+  <main class="auth-page">
+    <section class="auth-brand-panel" aria-label="About MediCore">
+      <div class="brand-logo"><span class="logo-mark" data-icon="logo" data-icon-size="20"></span> MediCore</div>
+      <div class="brand-copy">
+        <h1>Run your hospital from one screen.</h1>
+        <p class="tagline">Patients, wards, pharmacy, lab and billing, shared by every department in real time.</p>
+        <ul class="brand-feature-list">
+          <li><span class="feature-icon" data-icon="check" data-icon-size="16"></span>Register patients and book appointments in seconds</li>
+          <li><span class="feature-icon" data-icon="check" data-icon-size="16"></span>See which beds are free on every ward, live</li>
+          <li><span class="feature-icon" data-icon="check" data-icon-size="16"></span>Track medicine stock, lab tests and invoices</li>
+          <li><span class="feature-icon" data-icon="check" data-icon-size="16"></span>Each staff member sees only what their role needs</li>
+        </ul>
       </div>
-    </div>
+      <div class="brand-beds" aria-hidden="true">
+        <span class="o"></span><span class="o"></span><span class="f"></span><span class="o"></span><span class="o"></span><span class="m"></span><span class="o"></span><span class="f"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="f"></span><span class="o"></span><span class="r"></span><span class="o"></span><span class="o"></span>
+      </div>
+    </section>
 
-    <div class="auth-form-panel">
+    <section class="auth-form-panel">
       <div class="auth-form-card">
-        <div class="mobile-brand"><span class="logo-mark" style="background:var(--color-primary);color:#fff;width:28px;height:28px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;" data-icon="logo"></span> MediCore</div>
-        <h2>Welcome back</h2>
-        <p class="form-subtitle">Sign in to access your hospital dashboard.</p>
+        <div class="mobile-brand"><span class="logo-mark" data-icon="logo" data-icon-size="16"></span> MediCore</div>
+        <h2>Sign in</h2>
+        <p class="form-subtitle">Use your MediCore staff account.</p>
 
-        <div class="auth-error" id="login-error" hidden></div>
+        <div class="auth-error" id="login-error" role="alert" hidden></div>
 
         <form id="login-form" novalidate>
           <div class="form-group">
-            <label for="email">Email address <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="you@medicore.com" required autocomplete="username" />
-            <div class="field-error" id="email-error">Enter a valid email address</div>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@medicore.com" required autocomplete="username" aria-describedby="email-error" />
+            <div class="field-error" id="email-error">Enter a valid email address.</div>
           </div>
           <div class="form-group">
-            <label for="password">Password <span class="required">*</span></label>
-            <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
-            <div class="field-error" id="password-error">Password is required</div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password" aria-describedby="password-error" />
+            <div class="field-error" id="password-error">Enter your password.</div>
           </div>
-          <button type="submit" class="btn btn-primary w-full" id="login-submit" style="justify-content:center;padding:11px;">
-            Sign In
-          </button>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign in</button>
         </form>
 
         <div class="demo-accounts">
-          <strong>Demo accounts (password: <code>Demo@123</code>)</strong>
-          superadmin@medicore.com &middot; admin@medicore.com &middot; doctor@medicore.com<br />
-          nurse@medicore.com &middot; pharmacist@medicore.com &middot; lab@medicore.com &middot; accountant@medicore.com
+          <h3>Demo accounts</h3>
+          <p>Choose a role to fill in its email and password (<code>Demo@123</code>).</p>
+          <ul id="demo-accounts"></ul>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script src="../js/config.js"></script>
   <script src="../js/api.js"></script>
