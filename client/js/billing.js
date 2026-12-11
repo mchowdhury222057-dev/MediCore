@@ -142,14 +142,14 @@ function printInvoice(inv) {
   win.document.write(`
     <html><head><title>Invoice ${inv.invoiceNumber}</title>
     <style>
-      body { font-family: Arial, sans-serif; padding: 40px; color: #1e293b; }
-      h1 { color: #2563eb; margin-bottom: 0; }
+      body { font-family: Arial, sans-serif; padding: 40px; color: #16242B; }
+      h1 { color: #1C6B5E; margin-bottom: 0; }
       table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-      th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; font-size: 13px; }
-      th { background: #f8fafc; }
+      th, td { border: 1px solid #DCE6E2; padding: 8px 10px; text-align: left; font-size: 13px; }
+      th { background: #F7F9F8; }
       .totals { max-width: 280px; margin-left: auto; margin-top: 16px; }
       .totals div { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
-      .totals .grand { font-weight: 700; border-top: 1px solid #1e293b; padding-top: 6px; }
+      .totals .grand { font-weight: 700; border-top: 1px solid #16242B; padding-top: 6px; }
     </style>
     </head><body>
       <h1>MediCore Hospital</h1>

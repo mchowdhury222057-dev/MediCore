@@ -95,6 +95,10 @@ test('no old palette hex in css', () => {
   assert.deepEqual(filesWithOldPalette(readClientFiles(['css'], ['.css'])), []);
 });
 
+test('no old palette hex anywhere in client', () => {
+  assert.deepEqual(filesWithOldPalette(readClientFiles(['pages', 'js', 'css', 'index.html'], ['.html', '.js', '.css'])), []);
+});
+
 test('no uppercase transforms in css', () => {
   const offenders = readClientFiles(['css', 'pages'], ['.css', '.html'])
     .filter((f) => /text-transform:\s*uppercase/i.test(f.text)).map((f) => f.rel);

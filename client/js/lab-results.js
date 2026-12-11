@@ -102,11 +102,11 @@ function printReport(result) {
   win.document.write(`
     <html><head><title>Lab Report - ${result.patient.firstName} ${result.patient.lastName}</title>
     <style>
-      body { font-family: Arial, sans-serif; padding: 40px; color: #1e293b; }
-      h1 { color: #2563eb; margin-bottom: 0; }
+      body { font-family: Arial, sans-serif; padding: 40px; color: #16242B; }
+      h1 { color: #1C6B5E; margin-bottom: 0; }
       .meta { margin: 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; }
-      .result-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-top: 20px; }
-      .result-box .label { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+      .result-box { border: 1px solid #DCE6E2; border-radius: 8px; padding: 16px; margin-top: 20px; }
+      .result-box .label { font-size: 12px; color: #5E7077; font-weight: 600; }
     </style>
     </head><body>
       <h1>MediCore Hospital</h1>

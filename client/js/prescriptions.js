@@ -76,14 +76,14 @@ async function printPrescription(id) {
     win.document.write(`
       <html><head><title>Prescription ${rx.prescriptionCode}</title>
       <style>
-        body { font-family: Arial, sans-serif; padding: 40px; color: #1e293b; }
-        h1 { color: #2563eb; margin-bottom: 0; }
+        body { font-family: Arial, sans-serif; padding: 40px; color: #16242B; }
+        h1 { color: #1C6B5E; margin-bottom: 0; }
         .meta { margin: 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; font-size: 13px; }
-        th { background: #f8fafc; }
+        th, td { border: 1px solid #DCE6E2; padding: 8px 10px; text-align: left; font-size: 13px; }
+        th { background: #F7F9F8; }
         .signature { margin-top: 80px; text-align: right; }
-        .signature .line { border-top: 1px solid #1e293b; width: 220px; display: inline-block; margin-bottom: 4px; }
+        .signature .line { border-top: 1px solid #16242B; width: 220px; display: inline-block; margin-bottom: 4px; }
       </style>
       </head><body>
         <h1>MediCore Hospital</h1>
