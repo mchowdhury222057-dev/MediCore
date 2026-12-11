@@ -303,7 +303,7 @@ function formatDateTime(value) {
 
 function formatCurrency(value) {
   const n = Number(value || 0);
-  return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `৳ ${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function calculateAge(dob) {
@@ -377,4 +377,4 @@ function renderPagination(container, meta, onPageChange) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml, sentenceCase };
+if (typeof module !== 'undefined') module.exports = { NAV_SECTIONS, statusBadge, STATUS_BADGE_MAP, initials, escapeHtml, sentenceCase, formatCurrency };

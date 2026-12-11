@@ -42,3 +42,8 @@ test('statusBadge renders sentence-case pills with the spec colours', () => {
 test('statusBadge with no status renders an empty neutral pill', () => {
   assert.equal(components.statusBadge(undefined), '<span class="badge badge-neutral"></span>');
 });
+
+test('formatCurrency shows taka with two decimals', () => {
+  assert.equal(components.formatCurrency(1234.5), '৳ 1,234.50');
+  assert.equal(components.formatCurrency(null), '৳ 0.00');
+});

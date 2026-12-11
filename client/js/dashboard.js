@@ -1,94 +1,157 @@
 const user = initLayout({ activeKey: 'dashboard', pageTitle: 'Dashboard' });
 
+const PALETTE = {
+  primary: '#1C6B5E',
+  primaryFill: 'rgba(28, 107, 94, 0.10)',
+  muted: '#5E7077',
+  grid: '#E6EEEB',
+};
+
+const APPOINTMENT_STATUS_COLOURS = {
+  SCHEDULED: '#1F5F8B',
+  CONFIRMED: '#1C6B5E',
+  COMPLETED: '#8A9A9F',
+  CANCELLED: '#A3322A',
+  NO_SHOW: '#E8B04B',
+};
+
+const SECONDARY_STATS = [
+  { key: 'doctorsCount', label: 'Doctors on staff', icon: 'doctor' },
+  { key: 'pendingLabTests', label: 'Pending lab tests', icon: 'flask' },
+  { key: 'lowStockMedicines', label: 'Low-stock medicines', icon: 'pharmacy', warnWhenAboveZero: true },
+];
+
 if (user) {
-  document.getElementById('welcome-heading').textContent = `Welcome back, ${user.name.split(' ')[0]}`;
+  const firstName = (user.name || '').split(' ')[0];
+  document.getElementById('welcome-heading').textContent = `${greetingFor(new Date())}, ${firstName}`;
   loadDashboard();
 }
 
-const STAT_DEFS = [
-  { key: 'totalPatients', label: 'Total Patients', icon: 'patient', color: 'blue' },
-  { key: 'todaysAppointments', label: "Today's Appointments", icon: 'calendar', color: 'cyan' },
-  { key: 'admittedPatients', label: 'Admitted Patients', icon: 'admission', color: 'orange' },
-  { key: 'availableBeds', label: 'Available Beds', icon: 'bed', color: 'green' },
-  { key: 'doctorsCount', label: 'Doctors', icon: 'doctor', color: 'blue' },
-  { key: 'pendingLabTests', label: 'Pending Lab Tests', icon: 'flask', color: 'orange' },
-  { key: 'lowStockMedicines', label: 'Low Stock Medicines', icon: 'pharmacy', color: 'red' },
-  { key: 'todaysRevenue', label: "Today's Revenue", icon: 'money', color: 'green', currency: true },
-];
+function todayLabel() {
+  return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+}
 
 async function loadDashboard() {
-  let data;
-  try {
-    const res = await Api.get('/reports/dashboard');
-    data = res.data;
-  } catch (err) {
-    document.getElementById('stat-cards').innerHTML = `<div class="empty-state">Unable to load dashboard data.</div>`;
-    showApiError(err, 'Unable to load dashboard data.');
+  const [dashRes, wardsRes] = await Promise.allSettled([Api.get('/reports/dashboard'), Api.get('/wards')]);
+
+  const wards = wardsRes.status === 'fulfilled' ? wardsRes.value.data : null;
+  const beds = wards ? summarizeBeds(wards) : null;
+
+  const bedMapEl = document.getElementById('bed-map');
+  if (wards) {
+    bedMapEl.innerHTML = renderBedMap(wards);
+  } else {
+    bedMapEl.innerHTML = `<div class="empty-state">Couldn't load ward data.</div>`;
+  }
+
+  if (dashRes.status !== 'fulfilled') {
+    document.getElementById('stat-cards').innerHTML = `<div class="empty-state">Couldn't load today's numbers.</div>`;
+    document.getElementById('welcome-sub').textContent = todayLabel();
+    showApiError(dashRes.reason, "Couldn't load today's numbers.");
     return;
   }
 
-  renderStats(data.stats);
+  const { stats, charts } = dashRes.value.data;
+  document.getElementById('welcome-sub').textContent = `${todayLabel()}. ${daySummary(stats, beds)}`;
+  renderStats(stats, beds);
 
   try {
-    renderCharts(data.charts);
+    renderCharts(charts);
   } catch (err) {
     console.error('Chart rendering failed:', err);
-    showToast('Charts could not be rendered, but dashboard stats are up to date.', 'warning');
+    showToast('Charts could not be drawn, but the numbers above are up to date.', 'warning');
   }
 }
 
-function renderStats(stats) {
-  const container = document.getElementById('stat-cards');
-  container.innerHTML = STAT_DEFS.map((def) => {
-    const value = stats[def.key] ?? 0;
+function statTile(label, value, sub) {
+  return `
+    <div class="card stat-card stat-tile">
+      <div class="stat-label">${label}</div>
+      <div class="stat-value num">${value}</div>
+      <div class="stat-sub">${sub}</div>
+    </div>`;
+}
+
+function renderStats(stats, beds) {
+  const n = (key) => Number(stats[key] ?? 0);
+  const admitted = n('admittedPatients');
+  const bedsValue = beds ? `${beds.occupied} / ${beds.total}` : '–';
+  const bedsSub = beds ? `${beds.percent}% full` : 'Ward data unavailable';
+
+  document.getElementById('stat-cards').innerHTML = [
+    statTile('Patients', n('totalPatients'), `${admitted} currently admitted`),
+    statTile("Today's appointments", n('todaysAppointments'), 'Booked for today'),
+    statTile('Beds occupied', bedsValue, bedsSub),
+    statTile('Revenue today', formatCurrency(stats.todaysRevenue), 'Payments received'),
+  ].join('');
+
+  document.getElementById('stat-secondary').innerHTML = SECONDARY_STATS.map((def) => {
+    const value = n(def.key);
+    const warn = def.warnWhenAboveZero && value > 0;
     return `
-      <div class="card stat-card">
-        <div>
-          <div class="stat-value">${def.currency ? formatCurrency(value) : value}</div>
-          <div class="stat-label">${def.label}</div>
-        </div>
-        <div class="stat-icon ${def.color}">${icon(def.icon, { size: 20 })}</div>
-      </div>
-    `;
+      <div class="stat-mini ${warn ? 'warn' : ''}">
+        ${icon(def.icon, { size: 18 })}
+        <span class="stat-mini-value num">${value}</span>
+        <span class="stat-mini-label">${def.label}</span>
+      </div>`;
   }).join('');
 }
 
 function renderCharts(charts) {
-  const monthLabel = (m) => new Date(`${m}-01`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  Chart.defaults.font.family = "'IBM Plex Sans', 'Segoe UI', sans-serif";
+  Chart.defaults.font.size = 13;
+  Chart.defaults.color = PALETTE.muted;
+  Chart.defaults.borderColor = PALETTE.grid;
+  Chart.defaults.animation = false;
+
+  const monthLabel = (m) => new Date(`${m}-01`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  const axes = { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } };
 
   new Chart(document.getElementById('chart-registrations'), {
     type: 'line',
     data: {
       labels: charts.patientRegistrations.map((r) => monthLabel(r.month)),
-      datasets: [{ label: 'New Patients', data: charts.patientRegistrations.map((r) => r.count), borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.3 }],
+      datasets: [{
+        label: 'New patients',
+        data: charts.patientRegistrations.map((r) => r.count),
+        borderColor: PALETTE.primary,
+        backgroundColor: PALETTE.primaryFill,
+        pointBackgroundColor: PALETTE.primary,
+        fill: true,
+        tension: 0.3,
+      }],
     },
-    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: axes },
   });
 
   new Chart(document.getElementById('chart-appointments'), {
     type: 'doughnut',
     data: {
-      labels: charts.appointmentStatus.map((a) => a.status.replace('_', ' ')),
-      datasets: [{ data: charts.appointmentStatus.map((a) => a.count), backgroundColor: ['#2563eb', '#0891b2', '#16a34a', '#dc2626', '#d97706'] }],
+      labels: charts.appointmentStatus.map((a) => sentenceCase(a.status)),
+      datasets: [{
+        data: charts.appointmentStatus.map((a) => a.count),
+        backgroundColor: charts.appointmentStatus.map((a) => APPOINTMENT_STATUS_COLOURS[a.status] || PALETTE.muted),
+        borderColor: '#FFFFFF',
+        borderWidth: 2,
+      }],
     },
-    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } },
+    options: {
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, padding: 14 } } },
+    },
   });
 
   new Chart(document.getElementById('chart-revenue'), {
     type: 'bar',
     data: {
       labels: charts.revenueByMonth.map((r) => monthLabel(r.month)),
-      datasets: [{ label: 'Revenue', data: charts.revenueByMonth.map((r) => r.amount), backgroundColor: '#16a34a', borderRadius: 6 }],
+      datasets: [{ label: 'Revenue', data: charts.revenueByMonth.map((r) => r.amount), backgroundColor: PALETTE.primary, borderRadius: 4, maxBarThickness: 48 }],
     },
-    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
-  });
-
-  new Chart(document.getElementById('chart-beds'), {
-    type: 'doughnut',
-    data: {
-      labels: charts.bedOccupancy.map((b) => b.status),
-      datasets: [{ data: charts.bedOccupancy.map((b) => b.count), backgroundColor: ['#dc2626', '#16a34a', '#d97706', '#0891b2'] }],
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => formatCurrency(ctx.parsed.y) } } },
+      scales: axes,
     },
-    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } },
   });
 }
